@@ -1,0 +1,8 @@
+{
+  "name": "LS Electric",
+  "slug": "ls-electric",
+  "logo": "/images/brands/ls-electric.svg",
+  "description_en": "PLCs, inverters, contactors and circuit breakers with dependable performance for industrial control panels.",
+  "description_es": "PLC, variadores, contactores e interruptores automáticos con rendimiento fiable para paneles de control.",
+  "order": 9
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "omron-e2e-x5",
+  "model": "E2E-X5ME1",
+  "name_en": "E2E Inductive Proximity Sensor",
+  "name_es": "Sensor de Proximidad Inductivo E2E",
+  "brand": "omron",
+  "category": "sensors",
+  "image": "/images/product-omron-e2e-x5",
+  "imageAlt_en": "omron E2E-X5ME1 industrial automation component",
+  "imageAlt_es": "Componente industrial omron E2E-X5ME1",
+  "summary_en": "M12 shielded inductive sensor with 5 mm sensing distance, NO output and short-circuit protection for industrial detection.",
+  "summary_es": "Sensor inductivo blindado M12 con distancia de detección de 5 mm, salida NA y protección contra cortocircuitos.",
+  "specs": [
+    {
+      "en": "M12 shielded housing, 5 mm sensing",
+      "es": "Carcasa M12 blindada, detección 5 mm"
+    },
+    {
+      "en": "PNP normally-open output",
+      "es": "Salida PNP normalmente abierta"
+    },
+    {
+      "en": "12–24 V DC supply",
+      "es": "Alimentación 12–24 V CC"
+    },
+    {
+      "en": "IP67 rated, LED status indicator",
+      "es": "Grado IP67 e indicador LED"
+    }
+  ],
+  "moq": "1 unit",
+  "leadTime_en": "In-stock items dispatch in 1–3 working days; made-to-order items 2–4 weeks.",
+  "leadTime_es": "Los artículos en stock se envían en 1–3 días hábiles; los pedidos a medida, en 2–4 semanas.",
+  "order": 7
+}

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { legal } from '../data/content';
+import type { Lang } from '../data/types';
+import { localizedPath } from '../i18n/utils';
+
+interface Props { lang: Lang; type: 'privacy' | 'terms' }
+const { lang, type } = Astro.props;
+const page = legal[type];
+const pick = <T,>(en: T, es: T): T => (lang === 'es' ? es : en);
+const pathname = localizedPath(lang, `/${type}/`);
+---
+
+<BaseLayout
+  lang={lang}
+  title={pick(page.meta.title_en, page.meta.title_es)}
+  description={pick(page.meta.description_en, page.meta.description_es)}
+  pathname={pathname}
+  siteWideSchema={false}
+  jsonLd={[{
+    '@type': 'WebPage',
+    name: pick(page.title_en, page.title_es),
+    url: new URL(pathname, Astro.site ?? 'https://hangnwen.com').href,
+    inLanguage: lang,
+  }]}
+>
+  <div class="container">
+    <Breadcrumb lang={lang} items={[
+      { label: pick('Home', 'Inicio'), href: localizedPath(lang, '/') },
+      { label: pick(page.title_en, page.title_es) },
+    ]} />
+    <section class="section" style="padding-top:24px" aria-labelledby="legal-title">
+      <article class="prose">
+        <span class="eyebrow">{pick('LEGAL', 'INFORMACIÓN LEGAL')}</span>
+        <h1 id="legal-title">{pick(page.title_en, page.title_es)}</h1>
+        <p class="legal-updated">{pick(page.updated_en, page.updated_es)}</p>
+        {page.sections.map((section) => (
+          <section>
+            <h2>{pick(section.heading_en, section.heading_es)}</h2>
+            <p>{pick(section.body_en, section.body_es)}</p>
+          </section>
+        ))}
+      </article>
+    </section>
+  </div>
+</BaseLayout>

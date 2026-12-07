@@ -1,0 +1,8 @@
+{
+  "name": "Schneider Electric",
+  "slug": "schneider-electric",
+  "logo": "/images/brands/schneider-electric.svg",
+  "description_en": "Modicon PLCs, Altivar drives, Acti9 breakers and EasyPact control products for reliable power and automation.",
+  "description_es": "PLC Modicon, variadores Altivar, interruptores Acti9 y productos de control EasyPact para energía y automatización fiables.",
+  "order": 3
+}

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { categories } from '../data/content';
+import type { Lang } from '../data/types';
+import { localizedPath } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const pick = (en: string, es: string) => (lang === 'es' ? es : en);
+const pathname = localizedPath(lang, '/products/');
+const title = pick('Industrial Automation Product Categories | Hangnwen', 'Categorías de Automatización Industrial | Hangnwen');
+const description = pick(
+  'Browse 18 categories of industrial electrical components: PLCs, VFDs, sensors, motors, breakers, contactors, HMI and more.',
+  'Explore 18 categorías de componentes eléctricos industriales: PLC, variadores, sensores, motores, interruptores y más.',
+);
+const origin = Astro.site ?? new URL('https://hangnwen.com');
+const itemList = {
+  '@type': 'ItemList',
+  name: pick('Industrial automation product categories', 'Categorías de productos de automatización industrial'),
+  itemListElement: categories.map((category, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: lang === 'es' ? category.name_es : category.name_en,
+    url: new URL(localizedPath(lang, `/products/${category.slug}/`), origin).href,
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} pathname={pathname} jsonLd={[itemList]}>
+  <div class="container">
+    <Breadcrumb lang={lang} items={[
+      { label: pick('Home', 'Inicio'), href: localizedPath(lang, '/') },
+      { label: pick('Products', 'Productos') },
+    ]} />
+
+    <section class="section" style="padding-top:24px" aria-labelledby="products-h1">
+      <div class="section-head">
+        <span class="eyebrow">{pick('PRODUCT CATALOGUE', 'CATÁLOGO DE PRODUCTOS')}</span>
+        <h1 id="products-h1">{pick('Product Categories', 'Categorías de Productos')}</h1>
+        <p>{pick('Select a category to see specs, supported brands and request a quote.', 'Seleccione una categoría para ver especificaciones, marcas y solicitar una cotización.')}</p>
+      </div>
+
+      <div class="grid grid--categories">
+        {categories.map((category) => <ProductCard category={category} lang={lang} />)}
+      </div>
+
+      <div class="cta-band cta-band--inside" style="margin-top:56px">
+        <div>
+          <h2>{pick('Need help choosing a model?', '¿Necesita ayuda para elegir un modelo?')}</h2>
+          <p>{pick('Our engineers compare options and check compatibility before you order.', 'Nuestros ingenieros comparan opciones y verifican compatibilidad antes de su pedido.')}</p>
+        </div>
+        <a class="btn btn--primary" href={localizedPath(lang, '/contact/')} data-event="quote_click" data-event-params='{"placement":"products"}'>
+          {pick('Ask an Engineer', 'Consultar a un Ingeniero')} <Icon name="arrow-right" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,35 @@
+{
+  "slug": "push-buttons",
+  "name_en": "Push Buttons & Indicators",
+  "name_es": "Pulsadores e Indicadores",
+  "icon": "push-buttons",
+  "heroImage": "/images/category-push-buttons",
+  "intro_en": "Push buttons, selector switches, indicator lamps and emergency stops for clear machine operation.",
+  "intro_es": "Pulsadores, conmutadores, lámparas indicadoras y paradas de emergencia para operación clara de máquinas.",
+  "brands": [
+    "siemens",
+    "schneider-electric",
+    "abb",
+    "omron",
+    "chint"
+  ],
+  "specs": [
+    {
+      "en": "22 mm and 30 mm mounting diameters",
+      "es": "Diámetros de montaje de 22 mm y 30 mm"
+    },
+    {
+      "en": "Momentary and latching operation",
+      "es": "Operación momentánea y con retención"
+    },
+    {
+      "en": "LED indicators in multiple voltages",
+      "es": "Indicadores LED en varias tensiones"
+    },
+    {
+      "en": "Emergency stop and key switch options",
+      "es": "Opciones de parada de emergencia y llave"
+    }
+  ],
+  "order": 13
+}

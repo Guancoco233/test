@@ -1,0 +1,8 @@
+{
+  "name": "Fuji Electric",
+  "slug": "fuji-electric",
+  "logo": "/images/brands/fuji-electric.svg",
+  "description_en": "Drives, PLCs, HMIs, breakers and power devices engineered for demanding industrial environments.",
+  "description_es": "Variadores, PLC, HMI, interruptores y dispositivos de potencia diseñados para entornos industriales exigentes.",
+  "order": 10
+}

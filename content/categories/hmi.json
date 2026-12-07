@@ -1,0 +1,35 @@
+{
+  "slug": "hmi",
+  "name_en": "HMI Panels",
+  "name_es": "Paneles HMI",
+  "icon": "hmi",
+  "heroImage": "/images/category-hmi",
+  "intro_en": "Operator panels and touch screens from 4.3\" to 15\" with robust communication and clear visualisation.",
+  "intro_es": "Paneles de operación y pantallas táctiles de 4,3\" a 15\" con comunicación robusta y visualización clara.",
+  "brands": [
+    "siemens",
+    "delta",
+    "mitsubishi-electric",
+    "omron",
+    "fatek"
+  ],
+  "specs": [
+    {
+      "en": "4.3\" to 15\" TFT touch displays",
+      "es": "Pantallas táctiles TFT de 4,3\" a 15\""
+    },
+    {
+      "en": "Resistive and capacitive touch options",
+      "es": "Opciones táctiles resistivas y capacitivas"
+    },
+    {
+      "en": "Ethernet, RS-232 and RS-485 ports",
+      "es": "Puertos Ethernet, RS-232 y RS-485"
+    },
+    {
+      "en": "IP65 front panel protection",
+      "es": "Protección frontal IP65"
+    }
+  ],
+  "order": 7
+}

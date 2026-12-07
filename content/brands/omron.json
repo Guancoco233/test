@@ -1,0 +1,8 @@
+{
+  "name": "Omron",
+  "slug": "omron",
+  "logo": "/images/brands/omron.svg",
+  "description_en": "Proximity and photoelectric sensors, temperature controllers, relays, PLCs and HMIs for precision machine control.",
+  "description_es": "Sensores de proximidad y fotoeléctricos, controladores de temperatura, relés, PLC y HMI para control de precisión.",
+  "order": 5
+}

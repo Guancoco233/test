@@ -1,0 +1,40 @@
+{
+  "slug": "inverters",
+  "name_en": "Variable Frequency Drives (VFD)",
+  "name_es": "Variadores de Frecuencia (VFD)",
+  "icon": "inverters",
+  "heroImage": "/images/category-inverters",
+  "intro_en": "Variable frequency drives for precise motor speed control, soft starting and energy savings.",
+  "intro_es": "Variadores de frecuencia para control preciso de velocidad, arranque suave y ahorro energético.",
+  "brands": [
+    "siemens",
+    "abb",
+    "schneider-electric",
+    "delta",
+    "danfoss",
+    "mitsubishi-electric",
+    "fuji-electric",
+    "weg",
+    "yaskawa",
+    "ls-electric"
+  ],
+  "specs": [
+    {
+      "en": "0.37 kW to 500 kW power range",
+      "es": "Rango de potencia de 0,37 kW a 500 kW"
+    },
+    {
+      "en": "Vector, V/f and sensorless control",
+      "es": "Control vectorial, V/f y sin sensor"
+    },
+    {
+      "en": "Built-in PID and braking unit",
+      "es": "PID integrado y unidad de frenado"
+    },
+    {
+      "en": "RS-485, Modbus and Ethernet options",
+      "es": "Opciones RS-485, Modbus y Ethernet"
+    }
+  ],
+  "order": 10
+}

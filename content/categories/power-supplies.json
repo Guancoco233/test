@@ -1,0 +1,35 @@
+{
+  "slug": "power-supplies",
+  "name_en": "Switching Power Supplies",
+  "name_es": "Fuentes Conmutadas",
+  "icon": "power-supplies",
+  "heroImage": "/images/category-power-supplies",
+  "intro_en": "DIN-rail and panel-mount switching power supplies with stable DC output for control systems.",
+  "intro_es": "Fuentes conmutadas para riel DIN y panel con salida CC estable para sistemas de control.",
+  "brands": [
+    "siemens",
+    "phoenix-contact",
+    "schneider-electric",
+    "delta",
+    "abb"
+  ],
+  "specs": [
+    {
+      "en": "5 V, 12 V and 24 V DC outputs",
+      "es": "Salidas CC de 5 V, 12 V y 24 V"
+    },
+    {
+      "en": "10 W to 480 W power ratings",
+      "es": "Potencias de 10 W a 480 W"
+    },
+    {
+      "en": "Wide-range AC input 85–264 V",
+      "es": "Entrada CA amplia de 85–264 V"
+    },
+    {
+      "en": "Short-circuit and overload protection",
+      "es": "Protección contra cortocircuito y sobrecarga"
+    }
+  ],
+  "order": 12
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "water-pumps",
+  "name_en": "Water Pumps",
+  "name_es": "Bombas de Agua",
+  "icon": "water-pumps",
+  "heroImage": "/images/category-water-pumps",
+  "intro_en": "Centrifugal, submersible and booster pumps for water supply, HVAC, irrigation and industrial circulation.",
+  "intro_es": "Bombas centrífugas, sumergibles y de presurización para abastecimiento de agua, climatización, riego y circulación industrial.",
+  "brands": [
+    "weg",
+    "abb",
+    "siemens",
+    "chint"
+  ],
+  "specs": [
+    {
+      "en": "Centrifugal, submersible and vertical multistage types",
+      "es": "Tipos centrífugos, sumergibles y verticales multietapa"
+    },
+    {
+      "en": "1\" to 8\" inlet and outlet sizes",
+      "es": "Diámetros de entrada y salida de 1\" a 8\""
+    },
+    {
+      "en": "220 V / 380 V / 415 V motor supply",
+      "es": "Alimentación de motor 220 V / 380 V / 415 V"
+    },
+    {
+      "en": "Cast iron and stainless steel bodies",
+      "es": "Cuerpos de hierro fundido y acero inoxidable"
+    }
+  ],
+  "order": 5
+}

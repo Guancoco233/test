@@ -1,0 +1,8 @@
+{
+  "name": "Phoenix Contact",
+  "slug": "phoenix-contact",
+  "logo": "/images/brands/phoenix-contact.svg",
+  "description_en": "Terminal blocks, industrial connectors, power supplies and surge protection for clean, durable wiring.",
+  "description_es": "Bornes, conectores industriales, fuentes de alimentación y protección contra sobretensiones para cableado duradero.",
+  "order": 15
+}

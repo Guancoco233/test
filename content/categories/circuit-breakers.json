@@ -1,0 +1,36 @@
+{
+  "slug": "circuit-breakers",
+  "name_en": "Circuit Breakers",
+  "name_es": "Interruptores Automáticos",
+  "icon": "circuit-breakers",
+  "heroImage": "/images/category-circuit-breakers",
+  "intro_en": "Miniature, moulded-case and air circuit breakers that protect cables, motors and equipment against overload and short circuit.",
+  "intro_es": "Interruptores automáticos miniatura, de caja moldeada y de aire que protegen cables, motores y equipos contra sobrecargas y cortocircuitos.",
+  "brands": [
+    "schneider-electric",
+    "abb",
+    "chint",
+    "siemens",
+    "mitsubishi-electric",
+    "fuji-electric"
+  ],
+  "specs": [
+    {
+      "en": "MCB, MCCB and ACB families",
+      "es": "Familias MCB, MCCB y ACB"
+    },
+    {
+      "en": "Breaking capacity up to 100 kA",
+      "es": "Capacidad de ruptura hasta 100 kA"
+    },
+    {
+      "en": "B, C and D trip curves",
+      "es": "Curvas de disparo B, C y D"
+    },
+    {
+      "en": "Residual current and motor protection variants",
+      "es": "Variantes con protección diferencial y de motor"
+    }
+  ],
+  "order": 2
+}

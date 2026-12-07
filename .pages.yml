@@ -1,0 +1,456 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: site-settings
+    label: 全站设置 / Site Settings
+    type: file
+    path: content/settings/site.json
+    icon: Settings01
+    fields:
+      - { name: companyName, label: 公司名称 / Company Name, type: string, required: true }
+      - { name: legalName, label: 注册公司名 / Legal Name, type: string }
+      - { name: logo, label: Logo 图片 / Logo, type: image }
+      - { name: phone, label: 电话 / Phone, type: string }
+      - { name: email, label: 邮箱 / Email, type: string }
+      - name: address
+        label: 地址（双语）/ Address (bilingual)
+        type: object
+        fields:
+          - { name: en, label: 英文 / English, type: string }
+          - { name: es, label: 西班牙语 / Spanish, type: string }
+      - { name: whatsapp, label: WhatsApp 链接 / WhatsApp URL, type: string }
+      - { name: linkedin, label: LinkedIn 链接 / LinkedIn URL, type: string }
+      - { name: instagram, label: Instagram 链接 / Instagram URL, type: string }
+      - { name: youtube, label: YouTube 链接 / YouTube URL, type: string }
+      - { name: wechatId, label: 微信号 / WeChat ID, type: string }
+      - { name: gtmId, label: GTM 容器 ID / GTM Container ID, type: string }
+      - { name: brevoClientKey, label: Brevo Client Key, type: string }
+      - { name: alibabaStoreUrl, label: 阿里国际站店铺 / Alibaba Store URL, type: string }
+      - { name: formEndpoint, label: 询盘表单接口 / Form Endpoint, type: string }
+      - name: paymentMethods
+        label: 支付方式 / Payment Methods
+        type: string
+        list: true
+
+  - name: brands
+    label: 品牌 / Brands
+    type: collection
+    path: content/brands
+    filename: '{slug}.json'
+    icon: Award01
+    view:
+      fields: [name, slug, order]
+    fields:
+      - { name: name, label: 品牌名 / Name, type: string, required: true }
+      - { name: slug, label: 标识 / Slug, type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: logo, label: Logo 图片 / Logo, type: image }
+      - { name: description_en, label: 英文介绍 / Description (EN), type: text }
+      - { name: description_es, label: 西语介绍 / Description (ES), type: text }
+      - { name: order, label: 排序 / Order, type: number }
+
+  - name: categories
+    label: 产品分类 / Product Categories
+    type: collection
+    path: content/categories
+    filename: '{slug}.json'
+    icon: Grid01
+    view:
+      fields: [name_en, slug, order]
+    fields:
+      - { name: slug, label: 标识 / Slug, type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: name_en, label: 英文名称 / Name (EN), type: string, required: true }
+      - { name: name_es, label: 西语名称 / Name (ES), type: string, required: true }
+      - { name: icon, label: 图标名 / Icon name, type: string }
+      - { name: heroImage, label: 主图 / Hero image, type: image }
+      - { name: intro_en, label: 英文简介 / Intro (EN), type: text }
+      - { name: intro_es, label: 西语简介 / Intro (ES), type: text }
+      - name: brands
+        label: 关联品牌 / Related brands (slugs)
+        type: string
+        list: true
+      - name: specs
+        label: 规格要点（双语）/ Specs (bilingual)
+        type: object
+        list: true
+        fields:
+          - { name: en, label: 英文 / English, type: string }
+          - { name: es, label: 西班牙语 / Spanish, type: string }
+      - { name: order, label: 排序 / Order, type: number }
+
+  - name: products
+    label: 商品 / Products
+    type: collection
+    path: content/products
+    filename: '{slug}.json'
+    icon: Package01
+    view:
+      fields: [model, brand, category, order]
+    fields:
+      - { name: slug, label: 标识 / Slug, type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: model, label: 型号 / Model, type: string, required: true }
+      - { name: name_en, label: 商品名称 (EN) / Name (EN), type: string, required: true }
+      - { name: name_es, label: 商品名称 (ES) / Name (ES), type: string, required: true }
+      - { name: brand, label: 品牌 Slug / Brand slug, type: string, description: '例如 / e.g. siemens, abb, delta' }
+      - { name: category, label: 分类 Slug / Category slug, type: string, description: '例如 / e.g. plc, inverters, sensors' }
+      - { name: image, label: 商品图片 / Product image, type: image, description: '上传后保存运行 npm run images 可生成占位图；或填写 /images/product-xxx' }
+      - { name: imageAlt_en, label: 图片描述 (EN) / Image alt (EN), type: string }
+      - { name: imageAlt_es, label: 图片描述 (ES) / Image alt (ES), type: string }
+      - { name: summary_en, label: 简介 (EN) / Summary (EN), type: text }
+      - { name: summary_es, label: 简介 (ES) / Summary (ES), type: text }
+      - name: specs
+        label: 技术参数（双语）/ Specifications (bilingual)
+        type: object
+        list: true
+        fields:
+          - { name: en, label: 英文 / English, type: string }
+          - { name: es, label: 西班牙语 / Spanish, type: string }
+      - { name: moq, label: 最小起订量 / MOQ, type: string }
+      - { name: leadTime_en, label: 交期 (EN) / Lead time (EN), type: text }
+      - { name: leadTime_es, label: 交期 (ES) / Lead time (ES), type: text }
+      - { name: order, label: 排序 / Order, type: number }
+
+  - name: page-home
+    label: 首页文案 / Home Page
+    type: file
+    path: content/pages/home.json
+    icon: Home01
+    fields:
+      - name: meta
+        label: SEO 信息 / SEO meta
+        type: object
+        fields:
+          - { name: title_en, label: 英文标题 / Title (EN), type: string }
+          - { name: title_es, label: 西语标题 / Title (ES), type: string }
+          - { name: description_en, label: 英文描述 / Description (EN), type: text }
+          - { name: description_es, label: 西语描述 / Description (ES), type: text }
+      - name: hero
+        label: 首屏 / Hero
+        type: object
+        fields:
+          - { name: eyebrow_en, label: 眉题 (EN), type: string }
+          - { name: eyebrow_es, label: 眉题 (ES), type: string }
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: subtitle_en, label: 副标题 (EN), type: text }
+          - { name: subtitle_es, label: 副标题 (ES), type: text }
+          - { name: badge1_en, label: 标签 1 (EN), type: string }
+          - { name: badge1_es, label: 标签 1 (ES), type: string }
+          - { name: badge2_en, label: 标签 2 (EN), type: string }
+          - { name: badge2_es, label: 标签 2 (ES), type: string }
+          - { name: badge3_en, label: 标签 3 (EN), type: string }
+          - { name: badge3_es, label: 标签 3 (ES), type: string }
+          - { name: ctaPrimary_en, label: 主按钮 (EN), type: string }
+          - { name: ctaPrimary_es, label: 主按钮 (ES), type: string }
+          - { name: ctaSecondary_en, label: 次按钮 (EN), type: string }
+          - { name: ctaSecondary_es, label: 次按钮 (ES), type: string }
+          - { name: image, label: 主视觉图 / Hero image, type: image }
+          - { name: imageAlt_en, label: 图片描述 (EN), type: string }
+          - { name: imageAlt_es, label: 图片描述 (ES), type: string }
+      - name: brandsSection
+        label: 品牌区 / Brands section
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: subtitle_en, label: 副标题 (EN), type: text }
+          - { name: subtitle_es, label: 副标题 (ES), type: text }
+          - { name: cta_en, label: 按钮 (EN), type: string }
+          - { name: cta_es, label: 按钮 (ES), type: string }
+      - name: productsSection
+        label: 产品区 / Products section
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: subtitle_en, label: 副标题 (EN), type: text }
+          - { name: subtitle_es, label: 副标题 (ES), type: text }
+      - name: whySection
+        label: 优势区 / Why choose us
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: subtitle_en, label: 副标题 (EN), type: text }
+          - { name: subtitle_es, label: 副标题 (ES), type: text }
+          - name: features
+            label: 优势条目 / Features
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: 图标名 / Icon, type: string }
+              - { name: title_en, label: 标题 (EN), type: string }
+              - { name: title_es, label: 标题 (ES), type: string }
+              - { name: text_en, label: 说明 (EN), type: text }
+              - { name: text_es, label: 说明 (ES), type: text }
+      - name: trust
+        label: 信任模块 / Trust section
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: videoTitle_en, label: 视频通话标题 (EN), type: string }
+          - { name: videoTitle_es, label: 视频通话标题 (ES), type: string }
+          - { name: videoText_en, label: 视频通话说明 (EN), type: text }
+          - { name: videoText_es, label: 视频通话说明 (ES), type: text }
+          - { name: whatsappCta_en, label: WhatsApp 按钮 (EN), type: string }
+          - { name: whatsappCta_es, label: WhatsApp 按钮 (ES), type: string }
+          - { name: wechatCta_en, label: WeChat 按钮 (EN), type: string }
+          - { name: wechatCta_es, label: WeChat 按钮 (ES), type: string }
+          - { name: wechatIdLabel_en, label: WeChat ID 标签 (EN), type: string }
+          - { name: wechatIdLabel_es, label: WeChat ID 标签 (ES), type: string }
+          - { name: visitTitle_en, label: 访客标题 (EN), type: string }
+          - { name: visitTitle_es, label: 访客标题 (ES), type: string }
+          - { name: visitText_en, label: 访客说明 (EN), type: text }
+          - { name: visitText_es, label: 访客说明 (ES), type: text }
+          - { name: visitCta_en, label: 预约按钮 (EN), type: string }
+          - { name: visitCta_es, label: 预约按钮 (ES), type: string }
+          - { name: assuranceTitle_en, label: 支付保障标题 (EN), type: string }
+          - { name: assuranceTitle_es, label: 支付保障标题 (ES), type: string }
+          - { name: assuranceText_en, label: 支付保障说明 (EN), type: text }
+          - { name: assuranceText_es, label: 支付保障说明 (ES), type: text }
+          - { name: officeMap, label: 地图嵌入链接 / Map iframe URL, type: string }
+          - { name: wechatQr, label: 微信二维码 / WeChat QR, type: image }
+      - name: faq
+        label: 常见问题 / FAQ
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - name: items
+            label: 问答条目 / Items
+            type: object
+            list: true
+            fields:
+              - { name: question_en, label: 问题 (EN), type: string }
+              - { name: question_es, label: 问题 (ES), type: string }
+              - { name: answer_en, label: 回答 (EN), type: text }
+              - { name: answer_es, label: 回答 (ES), type: text }
+      - name: bottomCta
+        label: 底部引导 / Bottom CTA
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: text_en, label: 说明 (EN), type: text }
+          - { name: text_es, label: 说明 (ES), type: text }
+          - { name: button_en, label: 按钮 (EN), type: string }
+          - { name: button_es, label: 按钮 (ES), type: string }
+
+  - name: page-about
+    label: 关于我们 / About Page
+    type: file
+    path: content/pages/about.json
+    icon: User01
+    fields:
+      - name: meta
+        label: SEO 信息 / SEO meta
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: description_en, label: 描述 (EN), type: text }
+          - { name: description_es, label: 描述 (ES), type: text }
+      - name: hero
+        label: 首屏 / Hero
+        type: object
+        fields:
+          - { name: eyebrow_en, label: 眉题 (EN), type: string }
+          - { name: eyebrow_es, label: 眉题 (ES), type: string }
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: subtitle_en, label: 副标题 (EN), type: text }
+          - { name: subtitle_es, label: 副标题 (ES), type: text }
+          - { name: image, label: 主图 / Image, type: image }
+          - { name: imageAlt_en, label: 图片描述 (EN), type: string }
+          - { name: imageAlt_es, label: 图片描述 (ES), type: string }
+      - name: story
+        label: 公司简介 / Story
+        type: object
+        fields:
+          - { name: heading_en, label: 标题 (EN), type: string }
+          - { name: heading_es, label: 标题 (ES), type: string }
+          - { name: paragraphs_en, label: 正文 (EN), type: text, list: true }
+          - { name: paragraphs_es, label: 正文 (ES), type: text, list: true }
+      - name: stats
+        label: 数据指标 / Stats
+        type: object
+        list: true
+        fields:
+          - { name: value, label: 数值 / Value, type: string }
+          - { name: label_en, label: 说明 (EN), type: string }
+          - { name: label_es, label: 说明 (ES), type: string }
+      - name: values
+        label: 核心优势 / Values
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: 图标名 / Icon, type: string }
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: text_en, label: 说明 (EN), type: text }
+          - { name: text_es, label: 说明 (ES), type: text }
+      - name: process
+        label: 合作流程 / Process
+        type: object
+        fields:
+          - { name: heading_en, label: 标题 (EN), type: string }
+          - { name: heading_es, label: 标题 (ES), type: string }
+          - name: steps
+            label: 步骤 / Steps
+            type: object
+            list: true
+            fields:
+              - { name: title_en, label: 标题 (EN), type: string }
+              - { name: title_es, label: 标题 (ES), type: string }
+              - { name: text_en, label: 说明 (EN), type: text }
+              - { name: text_es, label: 说明 (ES), type: text }
+      - name: cta
+        label: 底部引导 / Bottom CTA
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: text_en, label: 说明 (EN), type: text }
+          - { name: text_es, label: 说明 (ES), type: text }
+          - { name: button_en, label: 按钮 (EN), type: string }
+          - { name: button_es, label: 按钮 (ES), type: string }
+
+  - name: page-contact
+    label: 联系我们 / Contact Page
+    type: file
+    path: content/pages/contact.json
+    icon: Mail01
+    fields:
+      - name: meta
+        label: SEO 信息 / SEO meta
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: description_en, label: 描述 (EN), type: text }
+          - { name: description_es, label: 描述 (ES), type: text }
+      - name: hero
+        label: 首屏 / Hero
+        type: object
+        fields:
+          - { name: eyebrow_en, label: 眉题 (EN), type: string }
+          - { name: eyebrow_es, label: 眉题 (ES), type: string }
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: subtitle_en, label: 副标题 (EN), type: text }
+          - { name: subtitle_es, label: 副标题 (ES), type: text }
+      - name: form
+        label: 询盘表单 / Inquiry form
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: subtitle_en, label: 说明 (EN), type: text }
+          - { name: subtitle_es, label: 说明 (ES), type: text }
+          - { name: name_en, label: 姓名标签 (EN), type: string }
+          - { name: name_es, label: 姓名标签 (ES), type: string }
+          - { name: email_en, label: 邮箱标签 (EN), type: string }
+          - { name: email_es, label: 邮箱标签 (ES), type: string }
+          - { name: company_en, label: 公司标签 (EN), type: string }
+          - { name: company_es, label: 公司标签 (ES), type: string }
+          - { name: country_en, label: 国家标签 (EN), type: string }
+          - { name: country_es, label: 国家标签 (ES), type: string }
+          - { name: interest_en, label: 产品兴趣标签 (EN), type: string }
+          - { name: interest_es, label: 产品兴趣标签 (ES), type: string }
+          - { name: interestPlaceholder_en, label: 产品兴趣占位 (EN), type: string }
+          - { name: interestPlaceholder_es, label: 产品兴趣占位 (ES), type: string }
+          - { name: message_en, label: 留言标签 (EN), type: string }
+          - { name: message_es, label: 留言标签 (ES), type: string }
+          - { name: messagePlaceholder_en, label: 留言占位 (EN), type: string }
+          - { name: messagePlaceholder_es, label: 留言占位 (ES), type: string }
+          - { name: privacy_en, label: 隐私同意文案 (EN), type: text }
+          - { name: privacy_es, label: 隐私同意文案 (ES), type: text }
+          - { name: submit_en, label: 提交按钮 (EN), type: string }
+          - { name: submit_es, label: 提交按钮 (ES), type: string }
+          - { name: success_en, label: 成功提示 (EN), type: text }
+          - { name: success_es, label: 成功提示 (ES), type: text }
+          - { name: error_en, label: 错误提示 (EN), type: text }
+          - { name: error_es, label: 错误提示 (ES), type: text }
+          - { name: required_en, label: 必填提示 (EN), type: string }
+          - { name: required_es, label: 必填提示 (ES), type: string }
+      - name: video
+        label: 视频通话 / Video call
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: text_en, label: 说明 (EN), type: text }
+          - { name: text_es, label: 说明 (ES), type: text }
+          - { name: whatsappCta_en, label: WhatsApp 按钮 (EN), type: string }
+          - { name: whatsappCta_es, label: WhatsApp 按钮 (ES), type: string }
+          - { name: wechatCta_en, label: WeChat 标签 (EN), type: string }
+          - { name: wechatCta_es, label: WeChat 标签 (ES), type: string }
+      - name: visit
+        label: 来访预约 / Office visit
+        type: object
+        fields:
+          - { name: title_en, label: 标题 (EN), type: string }
+          - { name: title_es, label: 标题 (ES), type: string }
+          - { name: text_en, label: 说明 (EN), type: text }
+          - { name: text_es, label: 说明 (ES), type: text }
+          - { name: cta_en, label: 按钮 (EN), type: string }
+          - { name: cta_es, label: 按钮 (ES), type: string }
+
+  - name: page-legal
+    label: 法律页面 / Legal Pages
+    type: file
+    path: content/pages/legal.json
+    icon: File01
+    fields:
+      - name: privacy
+        label: 隐私政策 / Privacy Policy
+        type: object
+        fields:
+          - name: meta
+            label: SEO 信息 / SEO meta
+            type: object
+            fields:
+              - { name: title_en, label: 标题 (EN), type: string }
+              - { name: title_es, label: 标题 (ES), type: string }
+              - { name: description_en, label: 描述 (EN), type: text }
+              - { name: description_es, label: 描述 (ES), type: text }
+          - { name: title_en, label: 页面标题 (EN), type: string }
+          - { name: title_es, label: 页面标题 (ES), type: string }
+          - { name: updated_en, label: 更新日期 (EN), type: string }
+          - { name: updated_es, label: 更新日期 (ES), type: string }
+          - name: sections
+            label: 章节 / Sections
+            type: object
+            list: true
+            fields:
+              - { name: heading_en, label: 小标题 (EN), type: string }
+              - { name: heading_es, label: 小标题 (ES), type: string }
+              - { name: body_en, label: 正文 (EN), type: text }
+              - { name: body_es, label: 正文 (ES), type: text }
+      - name: terms
+        label: 服务条款 / Terms of Service
+        type: object
+        fields:
+          - name: meta
+            label: SEO 信息 / SEO meta
+            type: object
+            fields:
+              - { name: title_en, label: 标题 (EN), type: string }
+              - { name: title_es, label: 标题 (ES), type: string }
+              - { name: description_en, label: 描述 (EN), type: text }
+              - { name: description_es, label: 描述 (ES), type: text }
+          - { name: title_en, label: 页面标题 (EN), type: string }
+          - { name: title_es, label: 页面标题 (ES), type: string }
+          - { name: updated_en, label: 更新日期 (EN), type: string }
+          - { name: updated_es, label: 更新日期 (ES), type: string }
+          - name: sections
+            label: 章节 / Sections
+            type: object
+            list: true
+            fields:
+              - { name: heading_en, label: 小标题 (EN), type: string }
+              - { name: heading_es, label: 小标题 (ES), type: string }
+              - { name: body_en, label: 正文 (EN), type: text }
+              - { name: body_es, label: 正文 (ES), type: text }

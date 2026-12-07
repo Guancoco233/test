@@ -1,0 +1,8 @@
+{
+  "name": "Siemens",
+  "slug": "siemens",
+  "logo": "/images/brands/siemens.svg",
+  "description_en": "SIMATIC S7 PLCs, LOGO! controllers, SINAMICS drives, SIRIUS control devices and SENTRON protection components for industrial plants.",
+  "description_es": "PLC SIMATIC S7, controladores LOGO!, variadores SINAMICS, dispositivos de control SIRIUS y protección SENTRON para plantas industriales.",
+  "order": 1
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "meters",
+  "name_en": "Power Meters",
+  "name_es": "Medidores de Energía",
+  "icon": "meters",
+  "heroImage": "/images/category-meters",
+  "intro_en": "Digital panel meters and power analysers for monitoring voltage, current, power and energy consumption.",
+  "intro_es": "Medidores digitales de panel y analizadores de energía para supervisar tensión, corriente, potencia y consumo.",
+  "brands": [
+    "schneider-electric",
+    "siemens",
+    "chint",
+    "abb",
+    "phoenix-contact"
+  ],
+  "specs": [
+    {
+      "en": "Single-phase and three-phase measurement",
+      "es": "Medición monofásica y trifásica"
+    },
+    {
+      "en": "MID-certified energy metering",
+      "es": "Medición de energía certificada MID"
+    },
+    {
+      "en": "Modbus RTU communication",
+      "es": "Comunicación Modbus RTU"
+    },
+    {
+      "en": "96×96 mm and 72×72 mm panel sizes",
+      "es": "Formatos de panel 96×96 mm y 72×72 mm"
+    }
+  ],
+  "order": 17
+}

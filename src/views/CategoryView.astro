@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
+import Picture from '../components/Picture.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ProductItemCard from '../components/ProductItemCard.astro';
+import { getBrand, productsByCategory, relatedCategories, site } from '../data/content';
+import type { Category, Lang } from '../data/types';
+import { localizedPath, otherLang } from '../i18n/utils';
+
+interface Props { lang: Lang; category: Category }
+const { lang, category } = Astro.props;
+const pick = (en: string, es: string) => (lang === 'es' ? es : en);
+const name = lang === 'es' ? category.name_es : category.name_en;
+const otherName = lang === 'es' ? category.name_en : category.name_es;
+const intro = lang === 'es' ? category.intro_es : category.intro_en;
+const pathname = localizedPath(lang, `/products/${category.slug}/`);
+const origin = Astro.site ?? new URL('https://hangnwen.com');
+
+const suffix = lang === 'es' ? ' | Repuestos Industriales | Hangnwen' : ' | Industrial Parts | Hangnwen';
+const shortName = name.length > 60 - suffix.length ? name.slice(0, 59 - suffix.length).trimEnd() + '…' : name;
+const title = shortName + suffix;
+const description = intro.length > 155 ? intro.slice(0, 152).trimEnd() + '…' : intro;
+
+const brandObjects = category.brands.map((slug) => getBrand(slug)).filter((brand): brand is NonNullable<typeof brand> => Boolean(brand));
+const categoryProducts = productsByCategory(category.slug);
+const related = relatedCategories(category.slug, 4);
+
+const productSchema = {
+  '@type': 'Product',
+  name,
+  alternateName: otherName,
+  description: intro,
+  category: name,
+  brand: { '@type': 'Brand', name: brandObjects.map((brand) => brand.name).join(', ') },
+  url: new URL(pathname, origin).href,
+  image: new URL(`${category.heroImage}-400.webp`, origin).href,
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    seller: { '@id': `${origin.href}#organization` },
+  },
+};
+const brandList = {
+  '@type': 'ItemList',
+  name: pick('Brands available in this category', 'Marcas disponibles en esta categoría'),
+  itemListElement: brandObjects.map((brand, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: { '@type': 'Brand', name: brand.name },
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} pathname={pathname} jsonLd={[productSchema, brandList]}>
+  <div class="container">
+    <Breadcrumb lang={lang} items={[
+      { label: pick('Home', 'Inicio'), href: localizedPath(lang, '/') },
+      { label: pick('Products', 'Productos'), href: localizedPath(lang, '/products/') },
+      { label: name },
+    ]} />
+
+    <section class="category-hero" aria-labelledby="category-title">
+      <div>
+        <span class="eyebrow">{pick('PRODUCT CATEGORY', 'CATEGORÍA DE PRODUCTO')}</span>
+        <h1 id="category-title">{name}</h1>
+        <p class="alt-name">{pick('Also known as', 'También conocido como')}: {otherName}</p>
+        <p class="lead">{intro}</p>
+        <div class="brand-logo-row" aria-label={pick('Available brands', 'Marcas disponibles')}>
+          {brandObjects.slice(0, 8).map((brand) => (
+            <img src={brand.logo} width="180" height="74" alt={`${brand.name} logo`} loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <div class="btn-row" style="margin-top:26px">
+          <a
+            class="btn btn--whatsapp"
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-event="whatsapp_click"
+            data-event-params={`{"placement":"category","category":"${category.slug}"}`}
+          >
+            <Icon name="whatsapp" /> {pick('Inquire on WhatsApp', 'Consultar por WhatsApp')}
+          </a>
+          <a
+            class="btn btn--primary"
+            href={`${localizedPath(lang, '/contact/')}?interest=${category.slug}`}
+            data-event="quote_click"
+            data-event-params={`{"placement":"category","category":"${category.slug}"}`}
+          >
+            {pick('Request a Quote', 'Solicitar Cotización')} <Icon name="arrow-right" />
+          </a>
+        </div>
+        <p style="margin-top:22px">
+          <a class="btn btn--outline btn--sm" href={localizedPath(lang, '/products/')} data-event="back_to_products_click">
+            <Icon name="arrow-left" /> {pick('Back to All Products', 'Volver a Todos los Productos')}
+          </a>
+        </p>
+      </div>
+      <Picture
+        src={category.heroImage}
+        alt={pick(`${name} product overview`, `Resumen de productos ${name}`)}
+        width={400}
+        height={300}
+        sizes="(max-width: 900px) 100vw, 45vw"
+      />
+    </section>
+
+    <section class="section section--tint" aria-labelledby="specs-title">
+      <div class="two-col">
+        <div>
+          <span class="eyebrow">{pick('KEY SPECIFICATIONS', 'ESPECIFICACIONES CLAVE')}</span>
+          <h2 id="specs-title">{pick('What to check before ordering', 'Qué revisar antes de pedir')}</h2>
+          <ul class="spec-list">
+            {category.specs.map((spec) => <li>{pick(spec.en, spec.es)}</li>)}
+          </ul>
+        </div>
+        <div class="form-card">
+          <h3>{pick('Fast quote for this category', 'Cotización rápida para esta categoría')}</h3>
+          <p>{pick('Send your part numbers and quantities. We usually reply within a few working hours.', 'Envíe sus referencias y cantidades. Normalmente respondemos en pocas horas hábiles.')}</p>
+          <a class="btn btn--primary" href={`${localizedPath(lang, '/contact/')}?interest=${category.slug}`} data-event="quote_click" data-event-params={`{"placement":"category_side","category":"${category.slug}"}`}>
+            {pick('Open Quote Form', 'Abrir Formulario')} <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {categoryProducts.length > 0 && (
+      <section class="section" aria-labelledby="items-title">
+        <div class="section-head">
+          <span class="eyebrow">{pick('IN STOCK', 'EN STOCK')}</span>
+          <h2 id="items-title">{pick('Products in this category', 'Productos de esta categoría')}</h2>
+          <p>{pick('Select a model for specifications, lead time and a fast quote.', 'Seleccione un modelo para ver especificaciones, plazos y una cotización rápida.')}</p>
+        </div>
+        <div class="grid grid--categories">
+          {categoryProducts.map((item) => <ProductItemCard product={item} lang={lang} />)}
+        </div>
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <span class="eyebrow">{pick('KEEP EXPLORING', 'SIGA EXPLORANDO')}</span>
+        <h2 id="related-title">{pick('Related Categories', 'Categorías Relacionadas')}</h2>
+      </div>
+      <div class="grid grid--categories">
+        {related.map((item) => <ProductCard category={item} lang={lang} />)}
+      </div>
+      <p style="text-align:center;margin-top:28px">
+        <a href={localizedPath(otherLang(lang), `/products/${category.slug}/`)} hreflang={otherLang(lang)} lang={otherLang(lang)} data-event="language_switch" data-event-params={`{"from":"${lang}","to":"${otherLang(lang)}","placement":"category_bottom"}`}>
+          {lang === 'es' ? 'Read this page in English' : 'Leer esta página en español'}
+        </a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

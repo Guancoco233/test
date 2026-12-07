@@ -1,0 +1,36 @@
+{
+  "slug": "relays",
+  "name_en": "Relays",
+  "name_es": "Relés",
+  "icon": "relays",
+  "heroImage": "/images/category-relays",
+  "intro_en": "Electromechanical, solid-state, safety and time relays plus sockets and accessories for control circuits.",
+  "intro_es": "Relés electromecánicos, de estado sólido, de seguridad y temporizados, con zócalos y accesorios para circuitos de control.",
+  "brands": [
+    "omron",
+    "schneider-electric",
+    "siemens",
+    "abb",
+    "fuji-electric",
+    "chint"
+  ],
+  "specs": [
+    {
+      "en": "SPDT and DPDT contact arrangements",
+      "es": "Configuraciones de contactos SPDT y DPDT"
+    },
+    {
+      "en": "8 A to 40 A switching current",
+      "es": "Corriente de conmutación de 8 A a 40 A"
+    },
+    {
+      "en": "Safety relays with forced guidance",
+      "es": "Relés de seguridad con guía forzada"
+    },
+    {
+      "en": "DIN-rail sockets and status LEDs",
+      "es": "Zócalos para riel DIN e indicadores LED"
+    }
+  ],
+  "order": 8
+}

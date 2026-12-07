@@ -1,0 +1,35 @@
+{
+  "slug": "siemens-logo-8as-12",
+  "model": "6ED1052-1MD08-0BA2",
+  "name_en": "LOGO! 8 AS Basic Module",
+  "name_es": "Módulo Básico LOGO! 8 AS",
+  "brand": "siemens",
+  "category": "plc",
+  "image": "/images/product-siemens-logo-8as-12",
+  "imageAlt_en": "siemens 6ED1052-1MD08-0BA2 industrial automation component",
+  "imageAlt_es": "Componente industrial siemens 6ED1052-1MD08-0BA2",
+  "summary_en": "Low-cost logic controller for simple automation tasks, with integrated display and expandable I/O modules.",
+  "summary_es": "Controlador lógico económico para tareas simples de automatización, con pantalla integrada y módulos de E/S ampliables.",
+  "specs": [
+    {
+      "en": "8 digital inputs / 4 digital outputs",
+      "es": "8 entradas digitales / 4 salidas digitales"
+    },
+    {
+      "en": "Integrated operator display",
+      "es": "Pantalla de operación integrada"
+    },
+    {
+      "en": "Expandable with DM and AM modules",
+      "es": "Ampliable con módulos DM y AM"
+    },
+    {
+      "en": "12 / 24 V DC power supply",
+      "es": "Alimentación 12 / 24 V CC"
+    }
+  ],
+  "moq": "1 unit",
+  "leadTime_en": "In-stock items dispatch in 1–3 working days; made-to-order items 2–4 weeks.",
+  "leadTime_es": "Los artículos en stock se envían en 1–3 días hábiles; los pedidos a medida, en 2–4 semanas.",
+  "order": 2
+}

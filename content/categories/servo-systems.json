@@ -1,0 +1,36 @@
+{
+  "slug": "servo-systems",
+  "name_en": "Servo Systems",
+  "name_es": "Sistemas Servo",
+  "icon": "servo-systems",
+  "heroImage": "/images/category-servo-systems",
+  "intro_en": "AC servo drives and motors with high-resolution encoders for precise motion control.",
+  "intro_es": "Variadores y motores servo CA con encoders de alta resolución para control de movimiento preciso.",
+  "brands": [
+    "yaskawa",
+    "mitsubishi-electric",
+    "siemens",
+    "delta",
+    "panasonic",
+    "fuji-electric"
+  ],
+  "specs": [
+    {
+      "en": "100 W to 7 kW motor ratings",
+      "es": "Motores de 100 W a 7 kW"
+    },
+    {
+      "en": "17-bit and 20-bit encoders",
+      "es": "Encoders de 17 y 20 bits"
+    },
+    {
+      "en": "Position, speed and torque modes",
+      "es": "Modos de posición, velocidad y par"
+    },
+    {
+      "en": "EtherCAT, Mechatrolink and pulse inputs",
+      "es": "EtherCAT, Mechatrolink y entradas de pulsos"
+    }
+  ],
+  "order": 11
+}

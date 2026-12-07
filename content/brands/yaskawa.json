@@ -1,0 +1,8 @@
+{
+  "name": "Yaskawa",
+  "slug": "yaskawa",
+  "logo": "/images/brands/yaskawa.svg",
+  "description_en": "High-performance AC servo systems, inverters and robotics for motion control and production lines.",
+  "description_es": "Sistemas servo CA de alto rendimiento, variadores y robótica para control de movimiento y líneas de producción.",
+  "order": 12
+}

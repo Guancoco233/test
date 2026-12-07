@@ -1,0 +1,166 @@
+---
+import globalCss from '../styles/global.css?url';
+import { site } from '../data/content';
+import type { Lang } from '../data/types';
+import SEOHead from './SEOHead.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import FloatingContact from './FloatingContact.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  pathname?: string;
+  ogType?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>[];
+  siteWideSchema?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  pathname = Astro.url.pathname,
+  ogType,
+  ogImage,
+  jsonLd = [],
+  siteWideSchema = true,
+} = Astro.props;
+
+const hasGtm = Boolean(site.gtmId) && !site.gtmId.startsWith('GTM-XXXX');
+const hasBrevo = Boolean(site.brevoClientKey) && !site.brevoClientKey.startsWith('BREVO');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {hasGtm && (
+      <script is:inline define:vars={{ gtmId: site.gtmId }}>
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l !== 'dataLayer' ? '&l=' + l : '';
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', gtmId);
+      </script>
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style is:inline>
+      :root{--n:#1f3a5f;--o:#f59e0b;--s:#334155;--b:#e2e8f0}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--s);background:#fff;overflow-x:hidden}
+      *,*::before,*::after{box-sizing:border-box}
+      .container{width:min(100% - 32px,1200px);margin-inline:auto}
+      .site-header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--b)}
+      .header-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+      .hero{background:linear-gradient(135deg,#10243d,#2c5179);color:#fff}
+      :focus-visible{outline:3px solid var(--o);outline-offset:3px}
+      .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#10243d;color:#fff;padding:10px 16px}
+      .skip-link:focus{left:12px;top:12px}
+    </style>
+    <link rel="preload" href={globalCss} as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href={globalCss} /></noscript>
+    <SEOHead
+      lang={lang}
+      title={title}
+      description={description}
+      pathname={pathname}
+      ogType={ogType}
+      ogImage={ogImage}
+      jsonLd={jsonLd}
+      siteWideSchema={siteWideSchema}
+    />
+    {hasBrevo && (
+      <script is:inline define:vars={{ brevoKey: site.brevoClientKey }}>
+        (function (d, w, c) {
+          w.BrevoConversationsID = brevoKey;
+          w[c] = w[c] || function () { (w[c].q = w[c].q || []).push(arguments); };
+          var s = d.createElement('script');
+          s.async = true;
+          s.src = 'https://conversations-widget.brevo.com/brevo-conversations.js';
+          if (d.head) d.head.appendChild(s);
+        })(document, window, 'BrevoConversations');
+      </script>
+    )}
+  </head>
+  <body>
+    {hasGtm && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+          title="Google Tag Manager"
+        ></iframe>
+      </noscript>
+    )}
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.pushEvent = function (name, params) {
+        window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      };
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest && e.target.closest('[data-event]');
+        if (!el) return;
+        var params = {};
+        try { params = JSON.parse(el.getAttribute('data-event-params') || '{}'); } catch (err) { params = {}; }
+        window.pushEvent(el.getAttribute('data-event'), params);
+      });
+      document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form.hasAttribute || !form.hasAttribute('data-event')) return;
+        var params = {};
+        try { params = JSON.parse(form.getAttribute('data-event-params') || '{}'); } catch (err) { params = {}; }
+        window.pushEvent(form.getAttribute('data-event'), params);
+      });
+    </script>
+
+    <a class="skip-link" href="#main">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <FloatingContact lang={lang} />
+
+    <script is:inline>
+      (function () {
+        var toggle = document.querySelector('[data-menu-toggle]');
+        var drawer = document.querySelector('[data-drawer]');
+        var backdrop = document.querySelector('[data-backdrop]');
+        var closeBtn = document.querySelector('[data-menu-close]');
+        function setDrawer(open) {
+          if (!drawer || !backdrop) return;
+          drawer.classList.toggle('is-open', open);
+          backdrop.classList.toggle('is-open', open);
+          document.body.classList.toggle('drawer-open', open);
+          drawer.setAttribute('aria-hidden', String(!open));
+          drawer.inert = !open;
+          if (toggle) toggle.setAttribute('aria-expanded', String(open));
+        }
+        if (toggle) toggle.addEventListener('click', function () { setDrawer(true); });
+        if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+        if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
+        document.querySelectorAll('[data-drawer] a').forEach(function (a) { a.addEventListener('click', function () { setDrawer(false); }); });
+
+        var topBtn = document.querySelector('[data-scroll-top]');
+        function onScroll() {
+          if (topBtn) topBtn.classList.toggle('is-visible', window.scrollY > 400);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      })();
+    </script>
+  </body>
+</html>

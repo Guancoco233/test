@@ -1,0 +1,32 @@
+---
+import type { Lang } from '../data/types';
+
+interface Crumb { label: string; href?: string }
+interface Props { lang: Lang; items: Crumb[] }
+
+const { lang, items } = Astro.props;
+const origin = Astro.site ?? new URL('https://hangnwen.com');
+const schema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    item: item.href ? new URL(item.href, origin).href : new URL(Astro.url.pathname, origin).href,
+  })),
+};
+const json = JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+
+<nav class="breadcrumb" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
+  <ol>
+    {items.map((item, index) => (
+      <li>
+        {item.href && index < items.length - 1
+          ? <a href={item.href}>{item.label}</a>
+          : <span aria-current="page">{item.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" is:inline set:html={json} />

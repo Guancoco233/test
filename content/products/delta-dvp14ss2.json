@@ -1,0 +1,35 @@
+{
+  "slug": "delta-dvp14ss2",
+  "model": "DVP14SS211R",
+  "name_en": "DVP14SS2 PLC CPU",
+  "name_es": "CPU PLC DVP14SS2",
+  "brand": "delta",
+  "category": "plc",
+  "image": "/images/product-delta-dvp14ss2",
+  "imageAlt_en": "delta DVP14SS211R industrial automation component",
+  "imageAlt_es": "Componente industrial delta DVP14SS211R",
+  "summary_en": "Compact 14-point PLC with relay outputs, RS-485 communication and fast basic instruction processing.",
+  "summary_es": "PLC compacto de 14 puntos con salidas por relé, comunicación RS-485 y procesamiento rápido de instrucciones básicas.",
+  "specs": [
+    {
+      "en": "8 digital inputs / 6 relay outputs",
+      "es": "8 entradas digitales / 6 salidas por relé"
+    },
+    {
+      "en": "RS-485 with Modbus RTU",
+      "es": "RS-485 con Modbus RTU"
+    },
+    {
+      "en": "Program capacity 4k steps",
+      "es": "Capacidad de programa 4k pasos"
+    },
+    {
+      "en": "24 V DC supply",
+      "es": "Alimentación 24 V CC"
+    }
+  ],
+  "moq": "1 unit",
+  "leadTime_en": "In-stock items dispatch in 1–3 working days; made-to-order items 2–4 weeks.",
+  "leadTime_es": "Los artículos en stock se envían en 1–3 días hábiles; los pedidos a medida, en 2–4 semanas.",
+  "order": 3
+}

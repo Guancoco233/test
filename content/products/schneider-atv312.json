@@ -1,0 +1,35 @@
+{
+  "slug": "schneider-atv312",
+  "model": "ATV312H075M3",
+  "name_en": "Altivar 312 Drive 0.75 kW",
+  "name_es": "Variador Altivar 312 0,75 kW",
+  "brand": "schneider-electric",
+  "category": "inverters",
+  "image": "/images/product-schneider-atv312",
+  "imageAlt_en": "schneider-electric ATV312H075M3 industrial automation component",
+  "imageAlt_es": "Componente industrial schneider-electric ATV312H075M3",
+  "summary_en": "Compact 3-phase inverter for small motors with intuitive setup, motor thermal protection and Modbus communication.",
+  "summary_es": "Variador trifásico compacto para motores pequeños con configuración intuitiva, protección térmica del motor y comunicación Modbus.",
+  "specs": [
+    {
+      "en": "0.75 kW / 1 HP, 380–500 V",
+      "es": "0,75 kW / 1 HP, 380–500 V"
+    },
+    {
+      "en": "V/f and sensorless vector modes",
+      "es": "Modos V/f y vectorial sin sensor"
+    },
+    {
+      "en": "Integrated motor thermal protection",
+      "es": "Protección térmica integrada del motor"
+    },
+    {
+      "en": "Modbus RTU / CANopen options",
+      "es": "Opciones Modbus RTU / CANopen"
+    }
+  ],
+  "moq": "1 unit",
+  "leadTime_en": "In-stock items dispatch in 1–3 working days; made-to-order items 2–4 weeks.",
+  "leadTime_es": "Los artículos en stock se envían en 1–3 días hábiles; los pedidos a medida, en 2–4 semanas.",
+  "order": 5
+}

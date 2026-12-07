@@ -1,0 +1,8 @@
+{
+  "name": "Fatek",
+  "slug": "fatek",
+  "logo": "/images/brands/fatek.svg",
+  "description_en": "Compact PLCs, HMI panels and inverters with straightforward programming for OEM machine builders.",
+  "description_es": "PLC compactos, paneles HMI y variadores con programación sencilla para fabricantes de maquinaria OEM.",
+  "order": 8
+}

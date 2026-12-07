@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import BrandCard from '../components/BrandCard.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
+import Picture from '../components/Picture.astro';
+import ProductCard from '../components/ProductCard.astro';
+import TrustSection from '../components/TrustSection.astro';
+import { brands, categories, home, site } from '../data/content';
+import type { Lang } from '../data/types';
+import { localizedPath } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const pick = (en: string, es: string) => (lang === 'es' ? es : en);
+const c = home;
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: c.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: pick(item.question_en, item.question_es),
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: pick(item.answer_en, item.answer_es),
+    },
+  })),
+};
+const pathname = localizedPath(lang, '/');
+---
+
+<BaseLayout
+  lang={lang}
+  title={pick(c.meta.title_en, c.meta.title_es)}
+  description={pick(c.meta.description_en, c.meta.description_es)}
+  pathname={pathname}
+  jsonLd={[faqSchema]}
+>
+  <div class="container">
+    <Breadcrumb lang={lang} items={[{ label: pick('Home', 'Inicio') }]} />
+  </div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">{pick(c.hero.eyebrow_en, c.hero.eyebrow_es)}</span>
+        <h1 id="hero-title">{pick(c.hero.title_en, c.hero.title_es)}</h1>
+        <p class="hero-sub">{pick(c.hero.subtitle_en, c.hero.subtitle_es)}</p>
+        <div class="hero-badges">
+          <span>{pick(c.hero.badge1_en, c.hero.badge1_es)}</span>
+          <span>{pick(c.hero.badge2_en, c.hero.badge2_es)}</span>
+          <span>{pick(c.hero.badge3_en, c.hero.badge3_es)}</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={localizedPath(lang, '/contact/')} data-event="quote_click" data-event-params='{"placement":"hero"}'>
+            {pick(c.hero.ctaPrimary_en, c.hero.ctaPrimary_es)} <Icon name="arrow-right" />
+          </a>
+          <a class="btn btn--ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-params='{"placement":"hero"}'>
+            <Icon name="whatsapp" /> {pick(c.hero.ctaSecondary_en, c.hero.ctaSecondary_es)}
+          </a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <Picture
+          src={c.hero.image}
+          alt={pick(c.hero.imageAlt_en, c.hero.imageAlt_es)}
+          width={960}
+          height={540}
+          eager
+          sizes="(max-width: 900px) 100vw, 50vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="brands-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{pick('OUR PARTNERS', 'NUESTROS SOCIOS')}</span>
+        <h2 id="brands-title">{pick(c.brandsSection.title_en, c.brandsSection.title_es)}</h2>
+        <p>{pick(c.brandsSection.subtitle_en, c.brandsSection.subtitle_es)}</p>
+      </div>
+      <div class="grid grid--brands">
+        {brands.slice(0, 8).map((brand) => <BrandCard brand={brand} lang={lang} />)}
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <a class="btn btn--outline" href={localizedPath(lang, '/brands/')} data-event="brands_overview_click">
+          {pick(c.brandsSection.cta_en, c.brandsSection.cta_es)} <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="categories-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{pick('CATALOGUE', 'CATÁLOGO')}</span>
+        <h2 id="categories-title">{pick(c.productsSection.title_en, c.productsSection.title_es)}</h2>
+        <p>{pick(c.productsSection.subtitle_en, c.productsSection.subtitle_es)}</p>
+      </div>
+      <div class="grid grid--categories">
+        {categories.map((category) => <ProductCard category={category} lang={lang} />)}
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <a class="btn btn--primary" href={localizedPath(lang, '/products/')} data-event="products_overview_click">
+          {pick('Browse All Categories', 'Ver Todas las Categorías')} <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{pick('OUR ADVANTAGES', 'NUESTRAS VENTAJAS')}</span>
+        <h2 id="why-title">{pick(c.whySection.title_en, c.whySection.title_es)}</h2>
+        <p>{pick(c.whySection.subtitle_en, c.whySection.subtitle_es)}</p>
+      </div>
+      <div class="grid grid--why">
+        {c.whySection.features.map((feature) => (
+          <article class="feature-card">
+            <div class="product-icon"><Icon name={feature.icon} /></div>
+            <h3>{pick(feature.title_en, feature.title_es)}</h3>
+            <p>{pick(feature.text_en, feature.text_es)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TrustSection lang={lang} content={c.trust} />
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">{pick(c.faq.title_en, c.faq.title_es)}</h2>
+      </div>
+      <div class="faq-list">
+        {c.faq.items.map((item) => (
+          <div class="faq-item">
+            <details>
+              <summary>{pick(item.question_en, item.question_es)}</summary>
+              <p>{pick(item.answer_en, item.answer_es)}</p>
+            </details>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="cta-band" aria-labelledby="bottom-cta-title">
+      <div>
+        <h2 id="bottom-cta-title">{pick(c.bottomCta.title_en, c.bottomCta.title_es)}</h2>
+        <p>{pick(c.bottomCta.text_en, c.bottomCta.text_es)}</p>
+      </div>
+      <a class="btn btn--primary" href={localizedPath(lang, '/contact/')} data-event="quote_click" data-event-params='{"placement":"bottom_cta"}'>
+        {pick(c.bottomCta.button_en, c.bottomCta.button_es)} <Icon name="arrow-right" />
+      </a>
+    </section>
+  </div>
+</BaseLayout>

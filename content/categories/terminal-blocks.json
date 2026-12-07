@@ -1,0 +1,35 @@
+{
+  "slug": "terminal-blocks",
+  "name_en": "Terminal Blocks",
+  "name_es": "Bornes de Conexión",
+  "icon": "terminal-blocks",
+  "heroImage": "/images/category-terminal-blocks",
+  "intro_en": "DIN-rail terminal blocks, connectors and accessories that keep control cabinet wiring organised and safe.",
+  "intro_es": "Bornes de riel DIN, conectores y accesorios que mantienen el cableado de cuadros eléctricos ordenado y seguro.",
+  "brands": [
+    "phoenix-contact",
+    "siemens",
+    "schneider-electric",
+    "abb",
+    "chint"
+  ],
+  "specs": [
+    {
+      "en": "Screw, spring-cage and push-in connection",
+      "es": "Conexión por tornillo, resorte y empuje"
+    },
+    {
+      "en": "2 mm² to 95 mm² conductor sizes",
+      "es": "Secciones de conductor de 2 mm² a 95 mm²"
+    },
+    {
+      "en": "Feed-through, ground and disconnect types",
+      "es": "Tipos de paso, tierra y seccionamiento"
+    },
+    {
+      "en": "Marking and testing accessories",
+      "es": "Accesorios de marcado y prueba"
+    }
+  ],
+  "order": 14
+}

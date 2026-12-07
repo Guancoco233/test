@@ -1,0 +1,8 @@
+{
+  "name": "WEG",
+  "slug": "weg",
+  "logo": "/images/brands/weg.svg",
+  "description_en": "Electric motors, frequency inverters and transformers built for continuous duty in harsh environments.",
+  "description_es": "Motores eléctricos, variadores de frecuencia y transformadores construidos para servicio continuo en entornos exigentes.",
+  "order": 16
+}

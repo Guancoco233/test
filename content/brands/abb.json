@@ -1,0 +1,8 @@
+{
+  "name": "ABB",
+  "slug": "abb",
+  "logo": "/images/brands/abb.svg",
+  "description_en": "Low-voltage drives, motors, relays, PLCs and transformers backed by a global service and spare-parts network.",
+  "description_es": "Variadores de baja tensión, motores, relés, PLC y transformadores con red global de servicio y repuestos.",
+  "order": 2
+}

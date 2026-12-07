@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import BrandCard from '../components/BrandCard.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
+import { brands, site } from '../data/content';
+import type { Lang } from '../data/types';
+import { localizedPath } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const pick = (en: string, es: string) => (lang === 'es' ? es : en);
+const pathname = localizedPath(lang, '/brands/');
+const title = pick('Brands We Supply | Industrial Automation | Hangnwen', 'Marcas que Suministramos | Hangnwen');
+const description = pick(
+  'Explore 16 global automation brands we supply: Siemens, ABB, Schneider, Omron, Mitsubishi, Delta and more, all sourced through authorized channels.',
+  'Descubra 16 marcas globales de automatización: Siemens, ABB, Schneider, Omron, Mitsubishi, Delta y más, adquiridas por canales autorizados.',
+);
+const origin = Astro.site ?? new URL('https://hangnwen.com');
+const itemList = {
+  '@type': 'ItemList',
+  name: pick('Automation brands supplied by Hangnwen', 'Marcas de automatización suministradas por Hangnwen'),
+  itemListElement: brands.map((brand, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Brand',
+      name: brand.name,
+      url: new URL(`${pathname}#${brand.slug}`, origin).href,
+    },
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} pathname={pathname} jsonLd={[itemList]}>
+  <div class="container">
+    <Breadcrumb lang={lang} items={[
+      { label: pick('Home', 'Inicio'), href: localizedPath(lang, '/') },
+      { label: pick('Brands', 'Marcas') },
+    ]} />
+
+    <section class="section" style="padding-top:24px" aria-labelledby="brands-h1">
+      <div class="section-head">
+        <span class="eyebrow">{pick('AUTHORIZED SOURCING', 'ABASTECIMIENTO AUTORIZADO')}</span>
+        <h1 id="brands-h1">{pick('Brands We Supply', 'Marcas que Suministramos')}</h1>
+        <p>{pick('Genuine components from the manufacturers your engineers already specify.', 'Componentes originales de los fabricantes que sus ingenieros ya especifican.')}</p>
+      </div>
+
+      <div class="grid grid--brands">
+        {brands.map((brand) => <BrandCard brand={brand} lang={lang} />)}
+      </div>
+
+      <div class="cta-band cta-band--inside" style="margin-top:56px">
+        <div>
+          <h2>{pick("Can't find your brand?", '¿No encuentra su marca?')}</h2>
+          <p>{pick('Send us the part number — we source hard-to-find industrial components daily.', 'Envíenos la referencia: buscamos componentes industriales difíciles de encontrar a diario.')}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={localizedPath(lang, '/contact/')} data-event="quote_click" data-event-params='{"placement":"brands"}'>
+            {pick('Request a Quote', 'Solicitar Cotización')} <Icon name="arrow-right" />
+          </a>
+          <a class="btn btn--ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-params='{"placement":"brands"}'>
+            <Icon name="whatsapp" /> WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

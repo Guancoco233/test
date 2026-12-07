@@ -1,0 +1,8 @@
+{
+  "name": "SICK",
+  "slug": "sick",
+  "logo": "/images/brands/sick.svg",
+  "description_en": "Photoelectric sensors, inductive sensors, encoders, safety devices and vision systems for industrial detection.",
+  "description_es": "Sensores fotoeléctricos e inductivos, encoders, dispositivos de seguridad y visión para detección industrial.",
+  "order": 14
+}

@@ -1,0 +1,110 @@
+---
+import { site, categories } from '../data/content';
+import type { Lang } from '../data/types';
+import { localizedPath } from '../i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const l = {
+  en: {
+    about: 'Company', products: 'Products', quick: 'Quick Links', contact: 'Contact',
+    quote: 'Request a Quote', privacy: 'Privacy Policy', terms: 'Terms of Service',
+    brands: 'All Brands', video: 'Video Call Support', assured: 'Alibaba Trade Assurance Supported',
+    rights: 'All rights reserved.', phone: 'Phone', email: 'Email', address: 'Address', follow: 'Follow us',
+  },
+  es: {
+    about: 'Empresa', products: 'Productos', quick: 'Enlaces Rápidos', contact: 'Contacto',
+    quote: 'Solicitar Cotización', privacy: 'Política de Privacidad', terms: 'Términos del Servicio',
+    brands: 'Todas las Marcas', video: 'Soporte por Videollamada', assured: 'Pago Protegido con Alibaba Trade Assurance',
+    rights: 'Todos los derechos reservados.', phone: 'Teléfono', email: 'Correo', address: 'Dirección', follow: 'Síganos',
+  },
+}[lang];
+
+const year = new Date().getFullYear();
+const socials = [
+  { href: site.whatsapp, label: 'WhatsApp', icon: 'whatsapp' },
+  { href: site.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+  { href: site.instagram, label: 'Instagram', icon: 'instagram' },
+  { href: site.youtube, label: 'YouTube', icon: 'youtube' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <section class="footer-col footer-logo">
+        <a href={localizedPath(lang, '/')} aria-label={`${site.companyName} home`}>
+          <img src={site.logo} width="210" height="56" alt={`${site.companyName} logo`} loading="lazy" decoding="async" />
+        </a>
+        <h3>{l.about}</h3>
+        <p>{lang === 'es'
+          ? 'Suministramos componentes de automatización originales para fábricas, OEM y distribuidores en todo el mundo.'
+          : 'We supply genuine automation components to factories, OEMs and distributors worldwide.'}</p>
+        <ul class="social-links" aria-label={l.follow}>
+          {socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                data-event={s.icon === 'whatsapp' ? 'whatsapp_click' : 'social_click'}
+                data-event-params={`{"network":"${s.icon}","placement":"footer"}`}
+              >
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="footer-col">
+        <h3>{l.products}</h3>
+        <ul>
+          {categories.slice(0, 8).map((category) => (
+            <li><a href={localizedPath(lang, `/products/${category.slug}/`)}>{lang === 'es' ? category.name_es : category.name_en}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="footer-col">
+        <h3>{l.quick}</h3>
+        <ul>
+          <li><a href={localizedPath(lang, '/brands/')}>{l.brands}</a></li>
+          <li><a href={localizedPath(lang, '/about/')}>{lang === 'es' ? 'Sobre Nosotros' : 'About Us'}</a></li>
+          <li><a href={localizedPath(lang, '/contact/')}>{l.quote}</a></li>
+          <li><a href={localizedPath(lang, '/contact/')}>{l.video}</a></li>
+          <li><a href={localizedPath(lang, '/privacy/')}>{l.privacy}</a></li>
+          <li><a href={localizedPath(lang, '/terms/')}>{l.terms}</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-col">
+        <h3>{l.contact}</h3>
+        <div class="footer-contact">
+          <p><Icon name="map-pin" class="" /> {site.address[lang]}</p>
+          <p><Icon name="phone" /> {l.phone}: <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+          <p><Icon name="mail" /> {l.email}: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p>{lang === 'es' ? 'WeChat ID' : 'WeChat ID'}: <code>{site.wechatId}</code></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="payment-bar">
+      <a href={site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={l.assured} data-event="alibaba_click" data-event-params='{"placement":"footer"}'>
+        <img src="/images/alibaba-logo.png" width="360" height="100" alt="Alibaba.com Trade Assurance logo" loading="lazy" decoding="async" />
+      </a>
+      <strong>{l.assured}</strong>
+      <div class="payment-tags" aria-label="Accepted payment methods">
+        {site.paymentMethods.map((method) => <span>{method}</span>)}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.companyName}. {l.rights}</p>
+      <p><a href={localizedPath(lang, '/privacy/')}>{l.privacy}</a> · <a href={localizedPath(lang, '/terms/')}>{l.terms}</a></p>
+    </div>
+  </div>
+</footer>

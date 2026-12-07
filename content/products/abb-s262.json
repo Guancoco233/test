@@ -1,0 +1,35 @@
+{
+  "slug": "abb-s262",
+  "model": "S262C16",
+  "name_en": "S260 Series MCB 16 A C Curve",
+  "name_es": "Interruptor Automático S260 16 A Curva C",
+  "brand": "abb",
+  "category": "circuit-breakers",
+  "image": "/images/product-abb-s262",
+  "imageAlt_en": "abb S262C16 industrial automation component",
+  "imageAlt_es": "Componente industrial abb S262C16",
+  "summary_en": "Miniature circuit breaker with 16 A C-curve and 6 kA breaking capacity for residential and light commercial panels.",
+  "summary_es": "Interruptor automático miniatura de 16 A curva C y capacidad de ruptura de 6 kA para cuadros residenciales y comerciales.",
+  "specs": [
+    {
+      "en": "16 A rated current, C trip curve",
+      "es": "Corriente nominal 16 A, curva C"
+    },
+    {
+      "en": "6 kA breaking capacity",
+      "es": "Capacidad de ruptura 6 kA"
+    },
+    {
+      "en": "1P + N configuration",
+      "es": "Configuración 1P + N"
+    },
+    {
+      "en": "DIN-rail mounting",
+      "es": "Montaje sobre riel DIN"
+    }
+  ],
+  "moq": "1 unit",
+  "leadTime_en": "In-stock items dispatch in 1–3 working days; made-to-order items 2–4 weeks.",
+  "leadTime_es": "Los artículos en stock se envían en 1–3 días hábiles; los pedidos a medida, en 2–4 semanas.",
+  "order": 10
+}

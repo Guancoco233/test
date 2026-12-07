@@ -1,0 +1,189 @@
+---
+import { site, categories } from '../data/content';
+import type { Lang } from '../data/types';
+import { localizedPath } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  form: {
+    [key: string]: string;
+  };
+  selectedInterest?: string;
+  selectedProduct?: string;
+}
+const { lang, form, selectedInterest = '', selectedProduct = '' } = Astro.props;
+const pick = (key: string) => form[`${key}_${lang}`] ?? form[key] ?? '';
+const isDemo = !site.formEndpoint || site.formEndpoint.startsWith('YOUR_');
+const privacyHref = localizedPath(lang, '/privacy/');
+---
+
+<form
+  class="form-grid"
+  id="inquiry-form"
+  novalidate
+  action={isDemo ? '#' : site.formEndpoint}
+  method="post"
+>
+  <input type="hidden" name="product" id="inquiry-product" value={selectedProduct} />
+  <div class="field">
+    <label for="name">{pick('name')} <span aria-hidden="true">*</span></label>
+    <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+    <span class="field-error" id="name-error" data-error-for="name"></span>
+  </div>
+
+  <div class="field">
+    <label for="email">{pick('email')} <span aria-hidden="true">*</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+    <span class="field-error" id="email-error" data-error-for="email"></span>
+  </div>
+
+  <div class="field">
+    <label for="company">{pick('company')}</label>
+    <input id="company" name="company" type="text" autocomplete="organization" />
+    <span class="field-error" data-error-for="company"></span>
+  </div>
+
+  <div class="field">
+    <label for="country">{pick('country')}</label>
+    <input id="country" name="country" type="text" autocomplete="country-name" />
+    <span class="field-error" data-error-for="country"></span>
+  </div>
+
+  <div class="field field--full">
+    <label for="interest">{pick('interest')} <span aria-hidden="true">*</span></label>
+    <select id="interest" name="interest" required aria-describedby="interest-error">
+      <option value="">{pick('interestPlaceholder')}</option>
+      {categories.map((category) => (
+        <option value={category.slug} selected={selectedInterest === category.slug}>{lang === 'es' ? category.name_es : category.name_en}</option>
+      ))}
+      <option value="other">{lang === 'es' ? 'Otro / Sin especificar' : 'Other / Not sure yet'}</option>
+    </select>
+    <span class="field-error" id="interest-error" data-error-for="interest"></span>
+  </div>
+
+  <div class="field field--full">
+    <label for="message">{pick('message')} <span aria-hidden="true">*</span></label>
+    <textarea id="message" name="message" required placeholder={pick('messagePlaceholder')} aria-describedby="message-error"></textarea>
+    <span class="field-error" id="message-error" data-error-for="message"></span>
+  </div>
+
+  <div class="field field--checkbox">
+    <label class="checkbox-field">
+      <input type="checkbox" name="privacy" value="yes" required aria-describedby="privacy-error" />
+      <span>{pick('privacy')} <a href={privacyHref} target="_blank" rel="noopener noreferrer">({pick('privacyLabel') || (lang === 'es' ? 'Política de Privacidad' : 'Privacy Policy')})</a></span>
+    </label>
+    <span class="field-error" id="privacy-error" data-error-for="privacy"></span>
+  </div>
+
+  <div class="field field--submit">
+    <button class="btn btn--primary" type="submit">{pick('submit')}</button>
+    <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+    {isDemo && (
+      <p style="font-size:.78rem;color:var(--slate-500);margin:10px 0 0">
+        {lang === 'es'
+          ? 'Demo: configure el endpoint del formulario en content/settings/site.json para recibir consultas.'
+          : 'Demo mode: set the form endpoint in content/settings/site.json to receive inquiries.'}
+      </p>
+    )}
+  </div>
+</form>
+
+<script is:inline>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var product = params.get('product');
+    var interest = params.get('interest');
+    var productInput = document.getElementById('inquiry-product');
+    var interestSelect = document.getElementById('interest');
+    if (product && productInput) productInput.value = product;
+    if (interest && interestSelect) interestSelect.value = interest;
+  })();
+</script>
+
+<script>
+  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+  if (form) {
+    const messageBox = document.getElementById('form-message') as HTMLElement | null;
+
+    function showMessage(text: string, ok: boolean) {
+      if (!messageBox) return;
+      messageBox.textContent = text;
+      messageBox.className = `form-message ${ok ? 'form-message--success' : 'form-message--error'}`;
+      messageBox.hidden = false;
+    }
+
+    function setError(name: string, text: string) {
+      const el = form!.querySelector(`[data-error-for="${name}"]`) as HTMLElement | null;
+      if (el) el.textContent = text;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+      const requiredText = lang === 'es'
+        ? 'Complete todos los campos obligatorios.'
+        : 'Please complete all required fields.';
+      const invalidEmail = lang === 'es' ? 'Introduzca un correo válido.' : 'Enter a valid email address.';
+
+      ['name', 'email', 'interest', 'message', 'privacy'].forEach((key) => setError(key, ''));
+
+      let valid = true;
+      ['name', 'email', 'interest', 'message'].forEach((key) => {
+        if (!String(data.get(key) || '').trim()) { setError(key, requiredText); valid = false; }
+      });
+      if (!data.get('privacy')) { setError('privacy', requiredText); valid = false; }
+      const email = String(data.get('email') || '');
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('email', invalidEmail); valid = false; }
+      if (!valid) return;
+
+      if (typeof window.pushEvent === 'function') {
+        window.pushEvent('generate_lead', {
+          form: 'contact',
+          lang,
+          interest: String(data.get('interest') || ''),
+          product: String(data.get('product') || ''),
+        });
+      }
+
+      const endpoint = String(form.getAttribute('action') || '');
+      if (!endpoint || endpoint === '#') {
+        showMessage(
+          lang === 'es'
+            ? '¡Gracias! Su consulta se ha registrado en modo demostración.'
+            : 'Thank you! Your inquiry has been recorded in demo mode.',
+          true,
+        );
+        form.reset();
+        return;
+      }
+
+      const button = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      if (button) { button.disabled = true; button.textContent = lang === 'es' ? 'Enviando…' : 'Sending…'; }
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        showMessage(lang === 'es'
+          ? '¡Gracias! Hemos recibido su consulta. Le responderemos por correo en breve.'
+          : 'Thank you! Your inquiry has been received. We will reply by email shortly.', true);
+        form.reset();
+        if (typeof window.pushEvent === 'function') {
+          window.pushEvent('form_submit_success', { form: 'contact', lang });
+        }
+      } catch {
+        showMessage(lang === 'es'
+          ? 'Algo ha fallado. Inténtelo de nuevo o contáctenos por WhatsApp.'
+          : 'Something went wrong. Please try again or contact us on WhatsApp.', false);
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = lang === 'es' ? 'Enviar Consulta' : 'Send Inquiry';
+        }
+      }
+    });
+  }
+</script>

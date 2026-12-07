@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "title_en": "Contact Hangnwen | Quote, Video Call & Office Visit",
+    "title_es": "Contacte con Hangnwen | Cotización y Videollamada",
+    "description_en": "Request an industrial automation quote, book a live video inspection, or arrange a visit to our Shenzhen office.",
+    "description_es": "Solicite una cotización de automatización industrial, reserve una inspección por vídeo o visite nuestra oficina en Shenzhen."
+  },
+  "hero": {
+    "eyebrow_en": "CONTACT US",
+    "eyebrow_es": "CONTÁCTENOS",
+    "title_en": "Tell us what you need. We'll get back to you.",
+    "title_es": "Díganos qué necesita. Le responderemos.",
+    "subtitle_en": "Usually within a few working hours. Include part numbers for the fastest quote.",
+    "subtitle_es": "Normalmente en unas pocas horas hábiles. Incluya las referencias para una cotización más rápida."
+  },
+  "form": {
+    "title_en": "Request a Quote",
+    "title_es": "Solicitar una Cotización",
+    "subtitle_en": "Fill in the form and our engineering team will send a written quotation.",
+    "subtitle_es": "Complete el formulario y nuestro equipo técnico le enviará una cotización por escrito.",
+    "name_en": "Name",
+    "name_es": "Nombre",
+    "email_en": "Email",
+    "email_es": "Correo electrónico",
+    "company_en": "Company",
+    "company_es": "Empresa",
+    "country_en": "Country",
+    "country_es": "País",
+    "interest_en": "Product Interest",
+    "interest_es": "Producto de Interés",
+    "interestPlaceholder_en": "Select a category",
+    "interestPlaceholder_es": "Seleccione una categoría",
+    "message_en": "Message / Part numbers",
+    "message_es": "Mensaje / Referencias",
+    "messagePlaceholder_en": "List the models, quantities and any special requirements…",
+    "messagePlaceholder_es": "Indique modelos, cantidades y requisitos especiales…",
+    "privacy_en": "I agree to the privacy policy and to being contacted about this inquiry.",
+    "privacy_es": "Acepto la política de privacidad y ser contactado sobre esta consulta.",
+    "submit_en": "Send Inquiry",
+    "submit_es": "Enviar Consulta",
+    "success_en": "Thank you! Your inquiry has been received. We will reply by email shortly.",
+    "success_es": "¡Gracias! Hemos recibido su consulta. Le responderemos por correo en breve.",
+    "error_en": "Something went wrong. Please try again or contact us on WhatsApp.",
+    "error_es": "Algo ha fallado. Inténtelo de nuevo o contáctenos por WhatsApp.",
+    "required_en": "Please complete all required fields.",
+    "required_es": "Complete todos los campos obligatorios."
+  },
+  "video": {
+    "title_en": "Prefer to talk now?",
+    "title_es": "¿Prefiere hablar ahora?",
+    "text_en": "Start a WhatsApp chat or a live video call to show us the part you need. We can also connect on WeChat.",
+    "text_es": "Inicie un chat o videollamada por WhatsApp para mostrarnos la pieza que necesita. También podemos conectarnos por WeChat.",
+    "whatsappCta_en": "Chat on WhatsApp",
+    "whatsappCta_es": "Chatear por WhatsApp",
+    "wechatCta_en": "WeChat ID",
+    "wechatCta_es": "ID de WeChat"
+  },
+  "visit": {
+    "title_en": "Visit our office in Shenzhen",
+    "title_es": "Visite nuestra oficina en Shenzhen",
+    "text_en": "We welcome customers who want to see our stock and meet the team. Contact us in advance so we can prepare your visit.",
+    "text_es": "Recibimos clientes que desean ver nuestro stock y conocer al equipo. Contáctenos con antelación para preparar su visita.",
+    "cta_en": "Book an Office Visit",
+    "cta_es": "Reservar una Visita"
+  }
+}

@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
+import Picture from '../components/Picture.astro';
+import { about, site } from '../data/content';
+import type { Lang } from '../data/types';
+import { localizedPath, tField } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const pick = (base: string) => tField(about, base, lang);
+const hero = about.hero as Record<string, string>;
+const story = about.story as unknown as { paragraphs_en: string[]; paragraphs_es: string[] };
+const stats = about.stats as unknown as Array<{ value: string; label_en: string; label_es: string }>;
+const values = about.values as unknown as Array<{ icon: string; title_en: string; title_es: string; text_en: string; text_es: string }>;
+const process = about.process as unknown as { steps: Array<{ title_en: string; title_es: string; text_en: string; text_es: string }> };
+const cta = about.cta as Record<string, string>;
+const metaTitle = (about.meta as Record<string, string>)[`title_${lang}`];
+const metaDescription = (about.meta as Record<string, string>)[`description_${lang}`];
+const storyTitle = (about.story as Record<string, string>)[`heading_${lang}`];
+const processTitle = (about.process as Record<string, string>)[`heading_${lang}`];
+const select = (en: string, es: string) => (lang === 'es' ? es : en);
+const pathname = localizedPath(lang, '/about/');
+const paragraphs = lang === 'es' ? story.paragraphs_es : story.paragraphs_en;
+---
+
+<BaseLayout lang={lang} title={metaTitle} description={metaDescription} pathname={pathname}>
+  <div class="container">
+    <Breadcrumb lang={lang} items={[
+      { label: select('Home', 'Inicio'), href: localizedPath(lang, '/') },
+      { label: select('About', 'Nosotros') },
+    ]} />
+
+    <section class="category-hero" aria-labelledby="about-title">
+      <div>
+        <span class="eyebrow">{hero[`eyebrow_${lang}`]}</span>
+        <h1 id="about-title">{hero[`title_${lang}`]}</h1>
+        <p class="lead">{hero[`subtitle_${lang}`]}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={localizedPath(lang, '/contact/')} data-event="quote_click" data-event-params='{"placement":"about"}'>
+            {select('Work with us', 'Trabaje con nosotros')} <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+      <Picture
+        src={hero.image}
+        alt={hero[`imageAlt_${lang}`]}
+        width={640}
+        height={480}
+        sizes="(max-width: 900px) 100vw, 45vw"
+      />
+    </section>
+
+    <section class="section" aria-labelledby="story-title">
+      <div class="two-col">
+        <div>
+          <span class="eyebrow">{select('OUR STORY', 'NUESTRA HISTORIA')}</span>
+          <h2 id="story-title">{storyTitle}</h2>
+          <div class="prose">
+            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            <p><strong>{site.legalName}</strong></p>
+          </div>
+        </div>
+        <div class="stats-grid" style="grid-template-columns:1fr">
+          {stats.map((stat) => (
+            <div class="stat-card"><strong>{stat.value}</strong><span>{lang === 'es' ? stat.label_es : stat.label_en}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="values-title">
+      <div class="section-head">
+        <span class="eyebrow">{select('WHAT SETS US APART', 'LO QUE NOS DISTINGUE')}</span>
+        <h2 id="values-title">{select('Built for industrial buyers', 'Pensado para compradores industriales')}</h2>
+      </div>
+      <div class="grid grid--why">
+        {values.map((value) => (
+          <article class="feature-card">
+            <div class="product-icon"><Icon name={value.icon} /></div>
+            <h3>{lang === 'es' ? value.title_es : value.title_en}</h3>
+            <p>{lang === 'es' ? value.text_es : value.text_en}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process-title">
+      <div class="section-head">
+        <span class="eyebrow">{select('HOW WE WORK', 'CÓMO TRABAJAMOS')}</span>
+        <h2 id="process-title">{processTitle}</h2>
+      </div>
+      <ol class="steps">
+        {process.steps.map((step) => (
+          <li>
+            <h3>{lang === 'es' ? step.title_es : step.title_en}</h3>
+            <p>{lang === 'es' ? step.text_es : step.text_en}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="cta-band cta-band--inside" style="margin-top:56px">
+        <div>
+          <h2>{cta[`title_${lang}`]}</h2>
+          <p>{cta[`text_${lang}`]}</p>
+        </div>
+        <a class="btn btn--primary" href={localizedPath(lang, '/contact/')} data-event="quote_click" data-event-params='{"placement":"about_cta"}'>
+          {cta[`button_${lang}`]} <Icon name="arrow-right" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

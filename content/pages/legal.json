@@ -1,0 +1,90 @@
+{
+  "privacy": {
+    "meta": {
+      "title_en": "Privacy Policy | Hangnwen",
+      "title_es": "Política de Privacidad | Hangnwen",
+      "description_en": "How Hangnwen collects, uses and protects the personal information you submit through this website.",
+      "description_es": "Cómo Hangnwen recopila, utiliza y protege la información personal que envía a través de este sitio web."
+    },
+    "title_en": "Privacy Policy",
+    "title_es": "Política de Privacidad",
+    "updated_en": "Last updated: 1 January 2026",
+    "updated_es": "Última actualización: 1 de enero de 2026",
+    "sections": [
+      {
+        "heading_en": "Information we collect",
+        "heading_es": "Información que recopilamos",
+        "body_en": "We collect the details you provide in the quote form — name, email, company, country, product interest and message — and basic technical data such as IP address and browser type used for security and analytics.",
+        "body_es": "Recopilamos los datos que usted proporciona en el formulario: nombre, correo, empresa, país, producto de interés y mensaje, además de datos técnicos básicos como dirección IP y tipo de navegador."
+      },
+      {
+        "heading_en": "How we use it",
+        "heading_es": "Cómo la utilizamos",
+        "body_en": "Your information is used to answer your inquiry, prepare quotations, arrange video calls or visits, and improve our service. We do not sell personal data.",
+        "body_es": "Su información se usa para responder su consulta, preparar cotizaciones, organizar videollamadas o visitas y mejorar nuestro servicio. No vendemos datos personales."
+      },
+      {
+        "heading_en": "Cookies and analytics",
+        "heading_es": "Cookies y analítica",
+        "body_en": "Google Tag Manager may set cookies to measure traffic and conversions. You can disable cookies in your browser settings at any time.",
+        "body_es": "Google Tag Manager puede instal cookies para medir el tráfico y las conversiones. Puede desactivar las cookies en su navegador cuando lo desee."
+      },
+      {
+        "heading_en": "Data retention and your rights",
+        "heading_es": "Conservación y sus derechos",
+        "body_en": "We keep inquiry data only as long as needed for the business relationship. You may request access, correction or deletion by emailing Info@hangnwen.com.",
+        "body_es": "Conservamos los datos de consultas solo durante el tiempo necesario para la relación comercial. Puede solicitar acceso, corrección o eliminación escribiendo a Info@hangnwen.com."
+      },
+      {
+        "heading_en": "Contact",
+        "heading_es": "Contacto",
+        "body_en": "H&W Education Technology (Shenzhen) Co., Ltd., 59 Building 3, Mingju Plaza, Longgang District, Shenzhen, China. Email: Info@hangnwen.com.",
+        "body_es": "H&W Education Technology (Shenzhen) Co., Ltd., Edificio 59, Plaza Mingju, Distrito de Longgang, Shenzhen, China. Correo: Info@hangnwen.com."
+      }
+    ]
+  },
+  "terms": {
+    "meta": {
+      "title_en": "Terms of Service | Hangnwen",
+      "title_es": "Términos del Servicio | Hangnwen",
+      "description_en": "Terms governing quotations, orders, shipping, warranty and use of the Hangnwen website.",
+      "description_es": "Términos que rigen cotizaciones, pedidos, envíos, garantía y uso del sitio web de Hangnwen."
+    },
+    "title_en": "Terms of Service",
+    "title_es": "Términos del Servicio",
+    "updated_en": "Last updated: 1 January 2026",
+    "updated_es": "Última actualización: 1 de enero de 2026",
+    "sections": [
+      {
+        "heading_en": "Quotations and pricing",
+        "heading_es": "Cotizaciones y precios",
+        "body_en": "Quotations are indicative until a proforma invoice is issued and confirmed. Prices may change with exchange rates and supplier adjustments.",
+        "body_es": "Las cotizaciones son indicativas hasta que se emite y confirma una factura proforma. Los precios pueden variar por tipos de cambio y ajustes de proveedores."
+      },
+      {
+        "heading_en": "Orders and payment",
+        "heading_es": "Pedidos y pago",
+        "body_en": "An order is confirmed after payment or a signed proforma invoice. We accept T/T, L/C, PayPal, Western Union and Alibaba Trade Assurance.",
+        "body_es": "Un pedido se confirma tras el pago o una factura proforma firmada. Aceptamos T/T, L/C, PayPal, Western Union y Alibaba Trade Assurance."
+      },
+      {
+        "heading_en": "Shipping and inspection",
+        "heading_es": "Envío e inspección",
+        "body_en": "Delivery times are estimates based on stock and carrier schedules. Customers are welcome to inspect goods by live video before dispatch.",
+        "body_es": "Los plazos de entrega son estimados según stock y horarios de transportistas. Los clientes pueden inspeccionar la mercancía por vídeo en vivo antes del envío."
+      },
+      {
+        "heading_en": "Warranty",
+        "heading_es": "Garantía",
+        "body_en": "Products carry a 12-month warranty against manufacturing defects. Damage caused by incorrect wiring, voltage or handling is excluded.",
+        "body_es": "Los productos tienen 12 meses de garantía contra defectos de fabricación. Se excluyen daños por cableado, tensión o manipulación incorrecta."
+      },
+      {
+        "heading_en": "Website use",
+        "heading_es": "Uso del sitio web",
+        "body_en": "Product names and logos belong to their respective owners and are shown for identification only. Content may be updated without notice.",
+        "body_es": "Los nombres y logotipos de productos pertenecen a sus respectivos propietarios y se muestran solo para identificación. El contenido puede actualizarse sin previo aviso."
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title_en": "About Hangnwen | Industrial Automation Supplier",
+    "title_es": "Sobre Hangnwen | Proveedor Industrial",
+    "description_en": "Learn how Hangnwen supplies genuine automation components from 16 global brands with engineering support and worldwide delivery.",
+    "description_es": "Conozca cómo Hangnwen suministra componentes de automatización originales de 16 marcas globales con soporte técnico y entrega mundial."
+  },
+  "hero": {
+    "eyebrow_en": "ABOUT US",
+    "eyebrow_es": "SOBRE NOSOTROS",
+    "title_en": "Automation components, sourced with certainty",
+    "title_es": "Componentes de automatización, suministrados con certeza",
+    "subtitle_en": "We help factories, OEMs and distributors keep production running with genuine parts, honest lead times and engineers who answer.",
+    "subtitle_es": "Ayudamos a fábricas, OEM y distribuidores a mantener su producción con repuestos originales, plazos honestos e ingenieros que responden.",
+    "image": "/images/office-shenzhen",
+    "imageAlt_en": "Hangnwen team and stockroom in Shenzhen, China",
+    "imageAlt_es": "Equipo y almacén de Hangnwen en Shenzhen, China"
+  },
+  "story": {
+    "heading_en": "Our Story",
+    "heading_es": "Nuestra Historia",
+    "paragraphs_en": [
+      "Hangnwen is the industrial supply brand of H&W Education Technology (Shenzhen) Co., Ltd. We focus on one thing: industrial automation and electrical components.",
+      "Our catalogue covers PLCs, HMIs, drives, servo systems, motors, sensors, breakers, contactors, power supplies and terminal blocks from the brands engineers already trust — Siemens, ABB, Schneider Electric, Omron, Mitsubishi Electric, Delta and more.",
+      "Everything is purchased through authorized channels, checked before dispatch and backed by a 12-month warranty. When a model is hard to find or a line is down, our team works with you to locate it and get it moving."
+    ],
+    "paragraphs_es": [
+      "Hangnwen es la marca de suministro industrial de H&W Education Technology (Shenzhen) Co., Ltd. Nos centramos en una sola cosa: automatización industrial y componentes eléctricos.",
+      "Nuestro catálogo cubre PLC, HMI, variadores, sistemas servo, motores, sensores, interruptores, contactores, fuentes y bornes de marcas que los ingenieros ya conocen: Siemens, ABB, Schneider Electric, Omron, Mitsubishi Electric, Delta y más.",
+      "Todo se adquiere por canales autorizados, se revisa antes del envío y cuenta con 12 meses de garantía. Cuando una referencia es difícil de encontrar o una línea está detenida, nuestro equipo trabaja con usted para localizarla y ponerla en marcha."
+    ]
+  },
+  "stats": [
+    { "value": "120+", "label_en": "Countries served", "label_es": "Países atendidos" },
+    { "value": "16", "label_en": "Global brands supplied", "label_es": "Marcas globales suministradas" },
+    { "value": "1 Year", "label_en": "Product warranty", "label_es": "Garantía de producto" }
+  ],
+  "values": [
+    {
+      "icon": "shield-check",
+      "title_en": "Genuine by policy",
+      "title_es": "Originales por política",
+      "text_en": "Authorized sourcing and batch checks are non-negotiable. We never substitute a model without your approval.",
+      "text_es": "El abastecimiento autorizado y la revisión de lotes son innegociables. Nunca sustituimos un modelo sin su aprobación."
+    },
+    {
+      "icon": "headset",
+      "title_en": "Engineers, not call centre",
+      "title_es": "Ingenieros, no call center",
+      "text_en": "The person who answers your request understands voltages, I/O counts and communication protocols.",
+      "text_es": "Quien responde su solicitud entiende de tensiones, entradas/salidas y protocolos de comunicación."
+    },
+    {
+      "icon": "clock",
+      "title_en": "Clear lead times",
+      "title_es": "Plazos claros",
+      "text_en": "We tell you what is in stock, what must be ordered and when it will actually leave our warehouse.",
+      "text_es": "Le decimos qué hay en stock, qué debe pedirse y cuándo saldrá realmente de nuestro almacén."
+    },
+    {
+      "icon": "video",
+      "title_en": "Visible before payment",
+      "title_es": "Visible antes del pago",
+      "text_en": "Live WhatsApp or WeChat video calls let you inspect packaging, labels and quantities in real time.",
+      "text_es": "Las videollamadas por WhatsApp o WeChat le permiten inspeccionar embalaje, etiquetas y cantidades en tiempo real."
+    }
+  ],
+  "process": {
+    "heading_en": "How we work",
+    "heading_es": "Cómo trabajamos",
+    "steps": [
+      { "title_en": "Send your list", "title_es": "Envíe su lista", "text_en": "Part numbers, quantities and target price — by form, email or WhatsApp.", "text_es": "Referencias, cantidades y precio objetivo: por formulario, correo o WhatsApp." },
+      { "title_en": "We confirm & verify", "title_es": "Confirmamos y verificamos", "text_en": "We check stock, lead time and compatibility, then send a written quotation.", "text_es": "Revisamos stock, plazos y compatibilidad, y enviamos una cotización por escrito." },
+      { "title_en": "Inspect on video", "title_es": "Inspección por vídeo", "text_en": "See the exact goods on a live call before you confirm and pay.", "text_es": "Vea los productos exactos en una llamada en vivo antes de confirmar y pagar." },
+      { "title_en": "Ship & support", "title_es": "Envío y soporte", "text_en": "Tracked delivery worldwide plus 12-month warranty and after-sales help.", "text_es": "Envío con seguimiento en todo el mundo más 12 meses de garantía y soporte posventa." }
+    ]
+  },
+  "cta": {
+    "title_en": "Ready to source your components?",
+    "title_es": "¿Listo para adquirir sus componentes?",
+    "text_en": "Share your bill of materials and receive a quote within 24 hours.",
+    "text_es": "Comparta su lista de materiales y reciba una cotización en 24 horas.",
+    "button_en": "Request a Quote",
+    "button_es": "Solicitar Cotización"
+  }
+}

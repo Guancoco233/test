@@ -1,0 +1,8 @@
+{
+  "name": "Mitsubishi Electric",
+  "slug": "mitsubishi-electric",
+  "logo": "/images/brands/mitsubishi-electric.svg",
+  "description_en": "MELSEC PLCs, FR series inverters, servo systems and HMIs trusted in manufacturing and process industries.",
+  "description_es": "PLC MELSEC, variadores serie FR, sistemas servo y HMI de confianza en manufactura e industria de proceso.",
+  "order": 6
+}

@@ -1,0 +1,21 @@
+{
+  "companyName": "Hangnwen",
+  "legalName": "H&W Education Technology (Shenzhen) Co., Ltd.",
+  "logo": "/images/logo.svg",
+  "phone": "+86 17707252369",
+  "email": "Info@hangnwen.com",
+  "address": {
+    "en": "59 Building 3, Mingju Plaza, Longgang District, Shenzhen, China",
+    "es": "Edificio 59, Plaza Mingju, Distrito de Longgang, Shenzhen, China"
+  },
+  "whatsapp": "https://wa.me/message/ZOIEJJTNPJ75H1?src=qr",
+  "linkedin": "https://www.linkedin.com/company/hangnwen",
+  "instagram": "https://www.instagram.com/guan_hang/",
+  "youtube": "http://www.youtube.com/@Hangnwen",
+  "wechatId": "YOUR_WECHAT_ID",
+  "gtmId": "GTM-M9GM3R54",
+  "brevoClientKey": "670cd442f718268d2509c87b",
+  "alibabaStoreUrl": "https://YOUR_ALIBABA_STORE_URL/",
+  "formEndpoint": "YOUR_FORM_ENDPOINT",
+  "paymentMethods": ["T/T", "L/C", "Alibaba Trade Assurance", "PayPal", "Western Union"]
+}

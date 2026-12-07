@@ -1,0 +1,35 @@
+{
+  "slug": "encoders",
+  "name_en": "Encoders",
+  "name_es": "Encoders",
+  "icon": "encoders",
+  "heroImage": "/images/category-encoders",
+  "intro_en": "Incremental and absolute encoders for position and speed feedback in servo, conveyor and motion applications.",
+  "intro_es": "Encoders incrementales y absolutos para realimentación de posición y velocidad en servo, transportadores y movimiento.",
+  "brands": [
+    "sick",
+    "omron",
+    "siemens",
+    "yaskawa",
+    "panasonic"
+  ],
+  "specs": [
+    {
+      "en": "Incremental and absolute (single/multi-turn)",
+      "es": "Incrementales y absolutos (una/varias vueltas)"
+    },
+    {
+      "en": "Optical and magnetic sensing",
+      "es": "Detección óptica y magnética"
+    },
+    {
+      "en": "TTL, HTL, SSI and CANopen outputs",
+      "es": "Salidas TTL, HTL, SSI y CANopen"
+    },
+    {
+      "en": "Shaft and hollow-shaft mounting",
+      "es": "Montaje por eje y eje hueco"
+    }
+  ],
+  "order": 15
+}

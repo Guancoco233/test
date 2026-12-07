@@ -1,0 +1,43 @@
+---
+import { getBrandName } from '../data/content';
+import type { Category, Lang } from '../data/types';
+import { localizedPath } from '../i18n/utils';
+import Icon from './Icon.astro';
+import Picture from './Picture.astro';
+
+interface Props { category: Category; lang: Lang }
+const { category, lang } = Astro.props;
+const name = lang === 'es' ? category.name_es : category.name_en;
+const intro = lang === 'es' ? category.intro_es : category.intro_en;
+const href = localizedPath(lang, `/products/${category.slug}/`);
+const shortIntro = intro.length > 132 ? intro.slice(0, 129).trimEnd() + '…' : intro;
+---
+
+<a
+  class="product-card"
+  href={href}
+  aria-label={`${name} — ${lang === 'es' ? 'Ver productos' : 'View products'}`}
+  data-event="category_click"
+  data-event-params={`{"category":"${category.slug}"}`}
+>
+  <Picture
+    src={category.heroImage}
+    alt={lang === 'es' ? `${name} — productos de automatización industrial` : `${name} — industrial automation products`}
+    width={400}
+    height={300}
+    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+    class="product-card-media"
+  />
+  <div class="product-card-body">
+    <div class="product-icon"><Icon name={category.icon} /></div>
+    <h3>{name}</h3>
+    <p>{shortIntro}</p>
+    <div class="brand-chips">
+      {category.brands.slice(0, 4).map((slug) => <span>{getBrandName(slug)}</span>)}
+      {category.brands.length > 4 && <span>+{category.brands.length - 4}</span>}
+    </div>
+    <span class="btn btn--outline btn--sm" aria-hidden="true">
+      {lang === 'es' ? 'Ver Productos' : 'View Products'} <Icon name="arrow-right" />
+    </span>
+  </div>
+</a>

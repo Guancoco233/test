@@ -1,0 +1,35 @@
+{
+  "slug": "gearbox",
+  "name_en": "Gearboxes & Reducers",
+  "name_es": "Reductores y Cajas de Engranajes",
+  "icon": "gearbox",
+  "heroImage": "/images/category-gearbox",
+  "intro_en": "Helical, worm and planetary gear reducers matched to motors for compact, efficient speed reduction.",
+  "intro_es": "Reductores helicoidales, de tornillo sin fin y planetarios compatibles con motores para reducción de velocidad compacta y eficiente.",
+  "brands": [
+    "weg",
+    "abb",
+    "siemens",
+    "yaskawa",
+    "mitsubishi-electric"
+  ],
+  "specs": [
+    {
+      "en": "Helical, worm and planetary types",
+      "es": "Tipos helicoidales, de tornillo y planetarios"
+    },
+    {
+      "en": "Ratios from 3:1 to 100:1",
+      "es": "Relaciones de 3:1 a 100:1"
+    },
+    {
+      "en": "Output torque up to 2,000 Nm",
+      "es": "Par de salida hasta 2.000 Nm"
+    },
+    {
+      "en": "Foot, flange and shaft-mounted designs",
+      "es": "Diseños con patas, brida y montaje en eje"
+    }
+  ],
+  "order": 18
+}

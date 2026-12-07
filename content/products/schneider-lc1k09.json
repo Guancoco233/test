@@ -1,0 +1,35 @@
+{
+  "slug": "schneider-lc1k09",
+  "model": "LC1K09008P7",
+  "name_en": "EasyPact TVS Contactor 9 A",
+  "name_es": "Contactador EasyPact TVS 9 A",
+  "brand": "schneider-electric",
+  "category": "contactors",
+  "image": "/images/product-schneider-lc1k09",
+  "imageAlt_en": "schneider-electric LC1K09008P7 industrial automation component",
+  "imageAlt_es": "Componente industrial schneider-electric LC1K09008P7",
+  "summary_en": "Compact 3-pole contactor for motor control up to 4 kW, with DIN-rail mounting and optional auxiliary contacts.",
+  "summary_es": "Contactador compacto de 3 polos para control de motores hasta 4 kW, con montaje en riel DIN y contactos auxiliares opcionales.",
+  "specs": [
+    {
+      "en": "9 A AC-3, 4 kW at 400 V",
+      "es": "9 A AC-3, 4 kW a 400 V"
+    },
+    {
+      "en": "230 V AC coil",
+      "es": "Bobina 230 V CA"
+    },
+    {
+      "en": "DIN-rail or screw mounting",
+      "es": "Montaje en riel DIN o atornillado"
+    },
+    {
+      "en": "Optional aux contact block",
+      "es": "Bloque auxiliar opcional"
+    }
+  ],
+  "moq": "1 unit",
+  "leadTime_en": "In-stock items dispatch in 1–3 working days; made-to-order items 2–4 weeks.",
+  "leadTime_es": "Los artículos en stock se envían en 1–3 días hábiles; los pedidos a medida, en 2–4 semanas.",
+  "order": 9
+}

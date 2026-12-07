@@ -1,0 +1,26 @@
+---
+import type { Brand, Lang } from '../data/types';
+import { localizedPath } from '../i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props { brand: Brand; lang: Lang }
+const { brand, lang } = Astro.props;
+const description = lang === 'es' ? brand.description_es : brand.description_en;
+const target = `${localizedPath(lang, '/brands/')}#${brand.slug}`;
+---
+
+<a
+  class="brand-card"
+  href={target}
+  id={brand.slug}
+  aria-label={`${brand.name} — ${description}`}
+  data-event="brand_click"
+  data-event-params={`{"brand":"${brand.slug}"}`}
+>
+  <img src={brand.logo} width="180" height="74" alt={`${brand.name} logo`} loading="lazy" decoding="async" />
+  <h3>{brand.name}</h3>
+  <p>{description}</p>
+  <span class="btn btn--outline btn--sm" aria-hidden="true">
+    {lang === 'es' ? 'Ver Marca' : 'View Brand'} <Icon name="arrow-right" />
+  </span>
+</a>

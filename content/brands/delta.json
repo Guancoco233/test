@@ -1,0 +1,8 @@
+{
+  "name": "Delta",
+  "slug": "delta",
+  "logo": "/images/brands/delta.svg",
+  "description_en": "DVP PLCs, VFDs, HMI panels, servo systems and switching power supplies for compact machine automation.",
+  "description_es": "PLC DVP, variadores, paneles HMI, sistemas servo y fuentes conmutadas para automatización compacta.",
+  "order": 7
+}

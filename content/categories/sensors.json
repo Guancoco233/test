@@ -1,0 +1,35 @@
+{
+  "slug": "sensors",
+  "name_en": "Sensors",
+  "name_es": "Sensores",
+  "icon": "sensors",
+  "heroImage": "/images/category-sensors",
+  "intro_en": "Proximity, photoelectric, temperature, pressure and level sensors for reliable detection on machines and production lines.",
+  "intro_es": "Sensores de proximidad, fotoeléctricos, de temperatura, presión y nivel para detección fiable en máquinas y líneas de producción.",
+  "brands": [
+    "omron",
+    "sick",
+    "panasonic",
+    "siemens",
+    "fuji-electric"
+  ],
+  "specs": [
+    {
+      "en": "Inductive, capacitive and photoelectric types",
+      "es": "Tipos inductivos, capacitivos y fotoeléctricos"
+    },
+    {
+      "en": "PNP / NPN and NO / NC outputs",
+      "es": "Salidas PNP/NPN y NA/NC"
+    },
+    {
+      "en": "IO-Link and analog variants",
+      "es": "Variantes IO-Link y analógicas"
+    },
+    {
+      "en": "IP65 to IP69K housing ratings",
+      "es": "Grados de protección IP65 a IP69K"
+    }
+  ],
+  "order": 3
+}

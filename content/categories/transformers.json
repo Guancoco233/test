@@ -1,0 +1,35 @@
+{
+  "slug": "transformers",
+  "name_en": "Transformers",
+  "name_es": "Transformadores",
+  "icon": "transformers",
+  "heroImage": "/images/category-transformers",
+  "intro_en": "Control, power and isolation transformers plus toroidal and three-phase units for stable voltage conversion.",
+  "intro_es": "Transformadores de control, potencia y aislamiento, así como unidades toroidales y trifásicas para conversión estable de tensión.",
+  "brands": [
+    "abb",
+    "siemens",
+    "chint",
+    "weg",
+    "schneider-electric"
+  ],
+  "specs": [
+    {
+      "en": "50 VA to 100 kVA ratings",
+      "es": "Potencias de 50 VA a 100 kVA"
+    },
+    {
+      "en": "Single-phase and three-phase versions",
+      "es": "Versiones monofásicas y trifásicas"
+    },
+    {
+      "en": "Copper and aluminium windings",
+      "es": "Bobinados de cobre y aluminio"
+    },
+    {
+      "en": "IP20 to IP54 enclosures",
+      "es": "Carcasas IP20 a IP54"
+    }
+  ],
+  "order": 9
+}

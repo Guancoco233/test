@@ -1,0 +1,8 @@
+{
+  "name": "Panasonic",
+  "slug": "panasonic",
+  "logo": "/images/brands/panasonic.svg",
+  "description_en": "PLCs, HMI panels, sensors and AC servo systems known for compact design and stable operation.",
+  "description_es": "PLC, paneles HMI, sensores y servos CA reconocidos por su diseño compacto y funcionamiento estable.",
+  "order": 11
+}

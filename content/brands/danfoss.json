@@ -1,0 +1,8 @@
+{
+  "name": "Danfoss",
+  "slug": "danfoss",
+  "logo": "/images/brands/danfoss.svg",
+  "description_en": "Variable frequency drives and motor-control solutions that reduce energy use in pumps, fans and compressors.",
+  "description_es": "Variadores de frecuencia y soluciones de control de motores que reducen el consumo energético en bombas y ventiladores.",
+  "order": 13
+}

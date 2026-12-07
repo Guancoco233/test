@@ -1,0 +1,38 @@
+{
+  "slug": "plc",
+  "name_en": "PLC & Controllers",
+  "name_es": "PLC y Controladores",
+  "icon": "plc",
+  "heroImage": "/images/category-plc",
+  "intro_en": "Modular and compact programmable logic controllers with digital, analog and communication modules for every machine size.",
+  "intro_es": "Controladores lógicos programables modulares y compactos con módulos digitales, analógicos y de comunicación para cualquier tamaño de máquina.",
+  "brands": [
+    "siemens",
+    "mitsubishi-electric",
+    "delta",
+    "omron",
+    "schneider-electric",
+    "fatek",
+    "ls-electric",
+    "panasonic"
+  ],
+  "specs": [
+    {
+      "en": "Compact and modular CPU families",
+      "es": "Familias de CPU compactas y modulares"
+    },
+    {
+      "en": "Profibus, Profinet, Modbus and EtherNet/IP",
+      "es": "Profibus, Profinet, Modbus y EtherNet/IP"
+    },
+    {
+      "en": "Digital, analog, high-speed counter modules",
+      "es": "Módulos digitales, analógicos y de contador de alta velocidad"
+    },
+    {
+      "en": "Programming cable and software support",
+      "es": "Cable de programación y soporte de software"
+    }
+  ],
+  "order": 6
+}

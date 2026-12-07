@@ -1,0 +1,25 @@
+---
+import { site } from '../data/content';
+import type { Lang } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<div class="floating">
+  <a
+    class="float-wa"
+    href={site.whatsapp}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={lang === 'es' ? 'Chatrar por WhatsApp' : 'Chat on WhatsApp'}
+    data-event="whatsapp_click"
+    data-event-params='{"placement":"floating"}'
+  >
+    <Icon name="whatsapp" />
+  </a>
+  <button class="float-top" type="button" data-scroll-top aria-label={lang === 'es' ? 'Volver arriba' : 'Back to top'}>
+    <Icon name="chevron-up" />
+  </button>
+</div>

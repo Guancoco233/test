@@ -1,0 +1,36 @@
+{
+  "slug": "contactors",
+  "name_en": "Contactors",
+  "name_es": "Contactores",
+  "icon": "contactors",
+  "heroImage": "/images/category-contactors",
+  "intro_en": "Industrial contactors for motor starting, lighting and resistive loads, available in AC and DC coil versions with auxiliary contacts and DIN-rail or panel mounting.",
+  "intro_es": "Contactores industriales para arranque de motores, iluminación y cargas resistivas, con bobinas CA/CC, contactos auxiliares y montaje sobre riel DIN o panel.",
+  "brands": [
+    "siemens",
+    "schneider-electric",
+    "chint",
+    "abb",
+    "ls-electric",
+    "omron"
+  ],
+  "specs": [
+    {
+      "en": "AC and DC coil voltages from 24 V to 380 V",
+      "es": "Tensiones de bobina CA y CC de 24 V a 380 V"
+    },
+    {
+      "en": "3-pole and 4-pole configurations, 9 A to 800 A",
+      "es": "Configuraciones de 3 y 4 polos, de 9 A a 800 A"
+    },
+    {
+      "en": "DIN-rail and screw mounting options",
+      "es": "Opciones de montaje sobre riel DIN y atornillado"
+    },
+    {
+      "en": "Auxiliary contact blocks and mechanical interlocks",
+      "es": "Bloques de contactos auxiliares y enclavamientos mecánicos"
+    }
+  ],
+  "order": 1
+}

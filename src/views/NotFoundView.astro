@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
+import { localizedPath } from '../i18n/utils';
+import type { Lang } from '../data/types';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const pick = (en: string, es: string) => (lang === 'es' ? es : en);
+const pathname = localizedPath(lang, '/404/');
+---
+
+<BaseLayout
+  lang={lang}
+  title={pick('Page Not Found | Hangnwen', 'Página No Encontrada | Hangnwen')}
+  description={pick('The page you are looking for does not exist. Return to the Hangnwen homepage.', 'La página que busca no existe. Vuelva a la página de inicio de Hangnwen.')}
+  pathname={pathname}
+  siteWideSchema={false}
+>
+  <div class="container">
+    <Breadcrumb lang={lang} items={[
+      { label: pick('Home', 'Inicio'), href: localizedPath(lang, '/') },
+      { label: '404' },
+    ]} />
+  </div>
+  <section class="container not-found" aria-labelledby="nf-title">
+    <p class="code" aria-hidden="true">404</p>
+    <h1 id="nf-title">{pick('This page took a different route', 'Esta página tomó otro camino')}</h1>
+    <p>{pick('The page you requested has moved or never existed. Try the links below.', 'La página solicitada se ha movido o nunca existió. Pruebe los enlaces siguientes.')}</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn--primary" href={localizedPath(lang, '/')}>
+        <Icon name="arrow-left" /> {pick('Back to Home', 'Volver al Inicio')}
+      </a>
+      <a class="btn btn--outline" href={localizedPath(lang, '/products/')}>
+        {pick('Browse Products', 'Ver Productos')} <Icon name="arrow-right" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

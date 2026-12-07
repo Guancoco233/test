@@ -1,0 +1,35 @@
+{
+  "slug": "motors",
+  "name_en": "Electric Motors",
+  "name_es": "Motores Eléctricos",
+  "icon": "motors",
+  "heroImage": "/images/category-motors",
+  "intro_en": "IE2, IE3 and IE4 efficiency motors for pumps, fans, compressors and general industrial drives.",
+  "intro_es": "Motores de eficiencia IE2, IE3 e IE4 para bombas, ventiladores, compresores y accionamientos industriales generales.",
+  "brands": [
+    "abb",
+    "weg",
+    "siemens",
+    "mitsubishi-electric",
+    "fuji-electric"
+  ],
+  "specs": [
+    {
+      "en": "0.12 kW to 500 kW power range",
+      "es": "Rango de potencia de 0,12 kW a 500 kW"
+    },
+    {
+      "en": "IE2 / IE3 / IE4 efficiency classes",
+      "es": "Clases de eficiencia IE2 / IE3 / IE4"
+    },
+    {
+      "en": "TEFC, ODP and explosion-proof enclosures",
+      "es": "Carcasas TEFC, ODP y antideflagrantes"
+    },
+    {
+      "en": "B3, B5 and B35 mounting styles",
+      "es": "Montajes B3, B5 y B35"
+    }
+  ],
+  "order": 4
+}

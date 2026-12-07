@@ -1,0 +1,35 @@
+{
+  "slug": "soft-starters",
+  "name_en": "Soft Starters",
+  "name_es": "Arrancadores Suaves",
+  "icon": "soft-starters",
+  "heroImage": "/images/category-soft-starters",
+  "intro_en": "Electronic soft starters that reduce mechanical stress and inrush current when starting large motors.",
+  "intro_es": "Arrancadores suaves electrónicos que reducen el esfuerzo mecánico y la corriente de arranque en motores grandes.",
+  "brands": [
+    "abb",
+    "siemens",
+    "schneider-electric",
+    "danfoss",
+    "chint"
+  ],
+  "specs": [
+    {
+      "en": "5 A to 600 A current range",
+      "es": "Rango de corriente de 5 A a 600 A"
+    },
+    {
+      "en": "Voltage ramp and current-limit starting",
+      "es": "Arranque por rampa de tensión y límite de corriente"
+    },
+    {
+      "en": "Built-in bypass contactor options",
+      "es": "Opciones de contactor de bypass integrado"
+    },
+    {
+      "en": "Motor thermal protection",
+      "es": "Protección térmica del motor"
+    }
+  ],
+  "order": 16
+}

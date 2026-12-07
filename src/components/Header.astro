@@ -1,0 +1,115 @@
+---
+import { site } from '../data/content';
+import type { Lang } from '../data/types';
+import { localizedPath, stripLangPrefix } from '../i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const labels = {
+  en: { home: 'Home', brands: 'Brands', products: 'Products', about: 'About', contact: 'Contact', quote: 'Get a Quote', menu: 'Open menu', switch: 'Switch language' },
+  es: { home: 'Inicio', brands: 'Marcas', products: 'Productos', about: 'Nosotros', contact: 'Contacto', quote: 'Solicitar Cotización', menu: 'Abrir menú', switch: 'Cambiar idioma' },
+};
+const l = labels[lang];
+
+const links = [
+  { href: localizedPath(lang, '/'), label: l.home, key: 'home' },
+  { href: localizedPath(lang, '/brands/'), label: l.brands, key: 'brands' },
+  { href: localizedPath(lang, '/products/'), label: l.products, key: 'products' },
+  { href: localizedPath(lang, '/about/'), label: l.about, key: 'about' },
+  { href: localizedPath(lang, '/contact/'), label: l.contact, key: 'contact' },
+];
+
+const current = stripLangPrefix(Astro.url.pathname);
+function isActive(key: string): boolean {
+  if (key === 'home') return current === '/';
+  if (key === 'products') return current.startsWith('/products');
+  return current === `/${key}/`;
+}
+
+const neutral = stripLangPrefix(Astro.url.pathname);
+const enHref = localizedPath('en', neutral === '/404/' ? '/' : neutral);
+const esHref = localizedPath('es', neutral === '/404/' ? '/' : neutral);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-logo" href={localizedPath(lang, '/')} aria-label={`${site.companyName} — ${l.home}`}>
+      <img src={site.logo} width="210" height="56" alt={`${site.companyName} logo`} loading="eager" decoding="async" />
+    </a>
+
+    <nav class="nav-desktop" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
+      {links.map((link) => (
+        <a href={link.href} aria-current={isActive(link.key) ? 'page' : undefined}>{link.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label={l.switch}>
+        <a
+          href={enHref}
+          hreflang="en"
+          lang="en"
+          aria-current={lang === 'en' ? 'true' : undefined}
+          data-event="language_switch"
+          data-event-params={`{"from":"${lang}","to":"en"}`}
+        >EN</a>
+        <a
+          href={esHref}
+          hreflang="es"
+          lang="es"
+          aria-current={lang === 'es' ? 'true' : undefined}
+          data-event="language_switch"
+          data-event-params={`{"from":"${lang}","to":"es"}`}
+        >ES</a>
+      </div>
+      <a
+        class="btn btn--primary btn--sm header-wa"
+        href={site.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={lang === 'es' ? 'Contactar por WhatsApp' : 'Contact us on WhatsApp'}
+        data-event="whatsapp_click"
+        data-event-params='{"placement":"header"}'
+      >
+        <Icon name="whatsapp" /> WhatsApp
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-label={l.menu}
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" data-backdrop aria-hidden="true"></div>
+<aside class="nav-drawer" id="mobile-drawer" data-drawer aria-hidden="true" inert aria-label={lang === 'es' ? 'Menú móvil' : 'Mobile menu'}>
+  <div class="drawer-head">
+    <strong>{site.companyName}</strong>
+    <button class="drawer-close" type="button" data-menu-close aria-label={lang === 'es' ? 'Cerrar menú' : 'Close menu'}>
+      <Icon name="close" />
+    </button>
+  </div>
+  <nav aria-label={lang === 'es' ? 'Navegación móvil' : 'Mobile navigation'}>
+    {links.map((link) => <a href={link.href} aria-current={isActive(link.key) ? 'page' : undefined}>{link.label}</a>)}
+    <a href={localizedPath(lang, '/privacy/')}>{lang === 'es' ? 'Privacidad' : 'Privacy'}</a>
+    <a href={localizedPath(lang, '/terms/')}>{lang === 'es' ? 'Términos' : 'Terms'}</a>
+  </nav>
+  <a
+    class="btn btn--primary"
+    href={site.whatsapp}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-event="whatsapp_click"
+    data-event-params='{"placement":"drawer"}'
+  >
+    <Icon name="whatsapp" /> {l.quote}
+  </a>
+</aside>

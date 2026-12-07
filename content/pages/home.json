@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "title_en": "Industrial Automation & Electrical Components Supplier",
+    "title_es": "Proveedor de Automatización Industrial y Componentes Eléctricos",
+    "description_en": "Genuine Siemens, ABB, Schneider and Delta automation parts with fast global delivery, video-call inspection and one-year warranty.",
+    "description_es": "Repuestos de automatización originales Siemens, ABB, Schneider y Delta con envío global rápido, inspección por videollamada y garantía de un año."
+  },
+  "hero": {
+    "eyebrow_en": "TRUSTED INDUSTRIAL SUPPLY PARTNER",
+    "eyebrow_es": "SOCIO CONFIABLE DE SUMINISTRO INDUSTRIAL",
+    "title_en": "Industrial Automation & Electrical Components Supplier",
+    "title_es": "Proveedor de Automatización Industrial y Componentes Eléctricos",
+    "subtitle_en": "Authorized distribution, 100% genuine stock and worldwide shipping for OEMs, panel builders and distributors.",
+    "subtitle_es": "Distribución autorizada, stock 100% original y envío mundial para fabricantes OEM, armadores de cuadros y distribuidores.",
+    "badge1_en": "Authorized Distribution",
+    "badge1_es": "Distribución Autorizada",
+    "badge2_en": "100% Genuine Stock",
+    "badge2_es": "Stock 100% Original",
+    "badge3_en": "Global Delivery",
+    "badge3_es": "Entrega Global",
+    "ctaPrimary_en": "Get a Quote",
+    "ctaPrimary_es": "Solicitar Cotización",
+    "ctaSecondary_en": "WhatsApp Us",
+    "ctaSecondary_es": "Escríbenos por WhatsApp",
+    "image": "/images/hero-industrial",
+    "imageAlt_en": "Industrial control cabinet with PLC, drives and wiring in a modern factory",
+    "imageAlt_es": "Armario de control industrial con PLC, variadores y cableado en una fábrica moderna"
+  },
+  "brandsSection": {
+    "title_en": "Brands We Supply",
+    "title_es": "Marcas que Suministramos",
+    "subtitle_en": "Sourced from authorized channels and checked before every shipment.",
+    "subtitle_es": "Adquiridas por canales autorizados y revisadas antes de cada envío.",
+    "cta_en": "View All Brands",
+    "cta_es": "Ver Todas las Marcas"
+  },
+  "productsSection": {
+    "title_en": "Product Categories",
+    "title_es": "Categorías de Productos",
+    "subtitle_en": "From PLCs and drives to sensors and power distribution — everything your control panel needs.",
+    "subtitle_es": "De PLC y variadores a sensores y distribución de energía: todo lo que su cuadro de control necesita."
+  },
+  "whySection": {
+    "title_en": "Why Choose Us",
+    "title_es": "Por Qué Elegirnos",
+    "subtitle_en": "A supply partner built around certainty, speed and long-term support.",
+    "subtitle_es": "Un socio de suministro basado en certeza, rapidez y soporte a largo plazo.",
+    "features": [
+      {
+        "icon": "shield-check",
+        "title_en": "100% Genuine Products",
+        "title_es": "Productos 100% Originales",
+        "text_en": "Every part comes from authorized channels and is inspected before dispatch.",
+        "text_es": "Cada pieza proviene de canales autorizados y se inspecciona antes del envío."
+      },
+      {
+        "icon": "truck",
+        "title_en": "Fast Delivery",
+        "title_es": "Entrega Rápida",
+        "text_en": "Stocked bestsellers ship within 1–3 working days to keep your line running.",
+        "text_es": "Los productos más demandados se envían en 1–3 días hábiles para mantener su línea activa."
+      },
+      {
+        "icon": "globe",
+        "title_en": "Worldwide Shipping",
+        "title_es": "Envío Mundial",
+        "text_en": "Experienced logistics partners deliver to over 120 countries with full tracking.",
+        "text_es": "Socios logísticos experimentados entregan en más de 120 países con seguimiento completo."
+      },
+      {
+        "icon": "cog",
+        "title_en": "Technical Support",
+        "title_es": "Soporte Técnico",
+        "text_en": "Engineers help you select models, check compatibility and resolve wiring issues.",
+        "text_es": "Nuestros ingenieros le ayudan a elegir modelos, verificar compatibilidad y resolver problemas de cableado."
+      },
+      {
+        "icon": "award",
+        "title_en": "1-Year Warranty",
+        "title_es": "Garantía de 1 Año",
+        "text_en": "Every product we sell is covered by a 12-month warranty and after-sales service.",
+        "text_es": "Todos nuestros productos cuentan con 12 meses de garantía y servicio posventa."
+      },
+      {
+        "icon": "box",
+        "title_en": "Low Minimum Order",
+        "title_es": "Pedido Mínimo Bajo",
+        "text_en": "One piece is enough to start — ideal for trials, spares and small production runs.",
+        "text_es": "Una pieza es suficiente para empezar: ideal para pruebas, repuestos y producciones pequeñas."
+      }
+    ]
+  },
+  "trust": {
+    "title_en": "Buy With Confidence",
+    "title_es": "Compre con Confianza",
+    "videoTitle_en": "Video Call Support",
+    "videoTitle_es": "Soporte por Videollamada",
+    "videoText_en": "Inspect the actual item, confirm part numbers and get live selection advice before you pay. We support video calls on both WhatsApp and WeChat.",
+    "videoText_es": "Inspeccione el producto real, confirme referencias y reciba asesoramiento de selección en vivo antes de pagar. Ofrecemos videollamadas por WhatsApp y WeChat.",
+    "whatsappCta_en": "Start WhatsApp Video Call",
+    "whatsappCta_es": "Iniciar Videollamada por WhatsApp",
+    "wechatCta_en": "Add Us on WeChat",
+    "wechatCta_es": "Añádanos en WeChat",
+    "wechatIdLabel_en": "WeChat ID",
+    "wechatIdLabel_es": "ID de WeChat",
+    "visitTitle_en": "Visit Our Office",
+    "visitTitle_es": "Visite Nuestra Oficina",
+    "visitText_en": "Meet the team, see our stockroom and discuss your project face to face in Shenzhen.",
+    "visitText_es": "Conozca al equipo, vea nuestro almacén y analice su proyecto cara a cara en Shenzhen.",
+    "visitCta_en": "Book an Office Visit",
+    "visitCta_es": "Reservar una Visita",
+    "assuranceTitle_en": "Alibaba Trade Assurance",
+    "assuranceTitle_es": "Alibaba Trade Assurance",
+    "assuranceText_en": "Order through Alibaba.com and your payment is protected from production to delivery.",
+    "assuranceText_es": "Pida a través de Alibaba.com y su pago estará protegido desde la producción hasta la entrega.",
+    "officeMap": "https://www.openstreetmap.org/export/embed.html?bbox=114.230%2C22.620%2C114.290%2C22.660&layer=mapnik&marker=22.640%2C114.260",
+    "wechatQr": "/images/wechat-qr.png"
+  },
+  "faq": {
+    "title_en": "Frequently Asked Questions",
+    "title_es": "Preguntas Frecuentes",
+    "items": [
+      {
+        "question_en": "Are your products genuine and original?",
+        "question_es": "¿Sus productos son originales y auténticos?",
+        "answer_en": "Yes. We source only from authorized distributors and official channels. Every item is inspected before dispatch, and we can show you the actual part by video call on WhatsApp or WeChat before you order.",
+        "answer_es": "Sí. Adquirimos solo de distribuidores autorizados y canales oficiales. Cada artículo se inspecciona antes del envío y podemos mostrarle la pieza real por videollamada en WhatsApp o WeChat antes de pedir."
+      },
+      {
+        "question_en": "What is your minimum order quantity?",
+        "question_es": "¿Cuál es la cantidad mínima de pedido?",
+        "answer_en": "There is no fixed minimum for stocked items. You can order a single unit for testing or replacement, and we offer better pricing for volume orders.",
+        "answer_es": "No hay un mínimo fijo para artículos en stock. Puede pedir una sola unidad para pruebas o reemplazo, y ofrecemos mejores precios por volumen."
+      },
+      {
+        "question_en": "How quickly can you ship?",
+        "question_es": "¿Con qué rapidez pueden enviar?",
+        "answer_en": "In-stock bestsellers usually leave our warehouse within 1–3 working days. Delivery time depends on your country and the shipping method you choose; we share tracking as soon as the parcel is handed over.",
+        "answer_es": "Los productos en stock suelen salir de nuestro almacén en 1–3 días hábiles. El tiempo de entrega depende de su país y del método de envío; compartimos el seguimiento en cuanto se entrega el paquete."
+      },
+      {
+        "question_en": "Can I inspect products by video call before paying?",
+        "question_es": "¿Puedo inspeccionar los productos por videollamada antes de pagar?",
+        "answer_en": "Absolutely. Send us the part numbers and we will arrange a live WhatsApp or WeChat video call to show packaging, labels, quantity and condition, and to help confirm model compatibility.",
+        "answer_es": "Por supuesto. Envíenos las referencias y organizaremos una videollamada por WhatsApp o WeChat para mostrar embalaje, etiquetas, cantidad y estado, y confirmar la compatibilidad del modelo."
+      },
+      {
+        "question_en": "Which payment methods do you accept?",
+        "question_es": "¿Qué métodos de pago aceptan?",
+        "answer_en": "We accept T/T, L/C, PayPal, Western Union and Alibaba Trade Assurance. Trade Assurance gives extra protection when you place and pay for your order on Alibaba.com.",
+        "answer_es": "Aceptamos T/T, L/C, PayPal, Western Union y Alibaba Trade Assurance. Trade Assurance ofrece protección adicional cuando realiza y paga su pedido en Alibaba.com."
+      },
+      {
+        "question_en": "Do you offer technical help choosing the right model?",
+        "question_es": "¿Ofrecen ayuda técnica para elegir el modelo correcto?",
+        "answer_en": "Yes. Our engineers review your application, voltage, load and cabinet requirements, then suggest suitable models and alternatives. Send your list through the quote form or WhatsApp.",
+        "answer_es": "Sí. Nuestros ingenieros revisan su aplicación, tensión, carga y requisitos del cuadro, y sugieren modelos y alternativas adecuados. Envíe su lista por el formulario o WhatsApp."
+      }
+    ]
+  },
+  "bottomCta": {
+    "title_en": "Need a part or a full bill of materials?",
+    "title_es": "¿Necesita una pieza o una lista completa de materiales?",
+    "text_en": "Send your list today and get a competitive quote within 24 hours.",
+    "text_es": "Envíe su lista hoy y reciba una cotización competitiva en 24 horas.",
+    "button_en": "Contact Us Today",
+    "button_es": "Contáctenos Hoy"
+  }
+}
