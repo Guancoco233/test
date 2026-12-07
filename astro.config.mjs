@@ -1,8 +1,12 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+const configuredSite = new URL(process.env.SITE_URL ?? 'https://hangnwen.com/');
+const base = configuredSite.pathname.replace(/\/+$/, '');
+
 export default defineConfig({
-  site: 'https://hangnwen.com',
+  site: configuredSite.href,
+  base: base || '/',
   output: 'static',
   trailingSlash: 'ignore',
   i18n: {
