@@ -1,7 +1,7 @@
 ---
 import { site, categories } from '../data/content';
 import type { Lang } from '../data/types';
-import { localizedPath } from '../i18n/utils';
+import { localizedPath, withBase } from '../i18n/utils';
 import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
@@ -36,7 +36,7 @@ const socials = [
     <div class="footer-grid">
       <section class="footer-col footer-logo">
         <a href={localizedPath(lang, '/')} aria-label={`${site.companyName} home`}>
-          <img src={site.logo} width="210" height="56" alt={`${site.companyName} logo`} loading="lazy" decoding="async" />
+          <img src={withBase(site.logo)} width="210" height="56" alt={`${site.companyName} logo`} loading="lazy" decoding="async" />
         </a>
         <h3>{l.about}</h3>
         <p>{lang === 'es'
@@ -94,7 +94,7 @@ const socials = [
 
     <div class="payment-bar">
       <a href={site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={l.assured} data-event="alibaba_click" data-event-params='{"placement":"footer"}'>
-        <img src="/images/alibaba-logo.png" width="360" height="100" alt="Alibaba.com Trade Assurance logo" loading="lazy" decoding="async" />
+        <img src={withBase('/images/alibaba-logo.png')} width="360" height="100" alt="Alibaba.com Trade Assurance logo" loading="lazy" decoding="async" />
       </a>
       <strong>{l.assured}</strong>
       <div class="payment-tags" aria-label="Accepted payment methods">

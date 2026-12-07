@@ -2,7 +2,7 @@
 import { site } from '../data/content';
 import type { Lang } from '../data/types';
 import type { HomeContent } from '../data/types';
-import { localizedPath } from '../i18n/utils';
+import { localizedPath, withBase } from '../i18n/utils';
 import Icon from './Icon.astro';
 
 interface Props { lang: Lang; content: HomeContent['trust'] }
@@ -36,7 +36,7 @@ const wechatName = site.wechatId.startsWith('YOUR_') ? pick('YOUR_WECHAT_ID', 'Y
           <Icon name="whatsapp" /> {pick(content.whatsappCta_en, content.whatsappCta_es)}
         </a>
         <div class="channel-row">
-          <img src={content.wechatQr} width="320" height="320" alt={pick('WeChat QR code placeholder — replace with your real QR code', 'Código QR de WeChat de ejemplo — reemplace por su código real')} loading="lazy" decoding="async" />
+          <img src={withBase(content.wechatQr)} width="320" height="320" alt={pick('WeChat QR code placeholder — replace with your real QR code', 'Código QR de WeChat de ejemplo — reemplace por su código real')} loading="lazy" decoding="async" />
           <div class="channel-info">
             <strong><Icon name="wechat" /> WeChat</strong>
             <span>{pick(content.wechatIdLabel_en, content.wechatIdLabel_es)}: <code>{wechatName}</code></span>
@@ -80,7 +80,7 @@ const wechatName = site.wechatId.startsWith('YOUR_') ? pick('YOUR_WECHAT_ID', 'Y
         <p>{pick(content.assuranceText_en, content.assuranceText_es)}</p>
         <div class="assurance-bar">
           <a href={site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer" aria-label="Alibaba.com store" data-event="alibaba_click" data-event-params='{"placement":"trust"}'>
-            <img src="/images/alibaba-logo.png" width="360" height="100" alt="Alibaba.com Trade Assurance" loading="lazy" decoding="async" />
+            <img src={withBase('/images/alibaba-logo.png')} width="360" height="100" alt="Alibaba.com Trade Assurance" loading="lazy" decoding="async" />
           </a>
           <div class="payment-tags" style="margin-left:0">
             {site.paymentMethods.map((method) => <span>{method}</span>)}

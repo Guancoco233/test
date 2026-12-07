@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/content';
-import { localizedPath, stripLangPrefix, type Lang } from '../i18n/utils';
+import { localizedPath, stripLangPrefix, withBase, type Lang } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -29,7 +29,7 @@ const canonical = new URL(pathname, origin).href;
 const neutralPath = stripLangPrefix(pathname);
 const enUrl = new URL(localizedPath('en', neutralPath), origin).href;
 const esUrl = new URL(localizedPath('es', neutralPath), origin).href;
-const imagePath = image.startsWith('http') ? image : (image.startsWith('/') ? image : `/images/${image}`);
+const imagePath = image.startsWith('http') ? image : withBase(image.startsWith('/') ? image : `/images/${image}`);
 const ogImage = new URL(imagePath, origin).href;
 const locale = lang === 'es' ? 'es_ES' : 'en_US';
 
@@ -42,7 +42,7 @@ const organization = {
   name: site.companyName,
   legalName: site.legalName,
   url: origin.href,
-  logo: { '@type': 'ImageObject', url: new URL(site.logo, origin).href },
+  logo: { '@type': 'ImageObject', url: new URL(withBase(site.logo), origin).href },
   sameAs: [site.linkedin, site.instagram, site.youtube],
   contactPoint: [
     {

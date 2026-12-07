@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { contact, home, site } from '../data/content';
 import type { Lang } from '../data/types';
-import { localizedPath } from '../i18n/utils';
+import { localizedPath, withBase } from '../i18n/utils';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -60,7 +60,7 @@ const formRecord: Record<string, string> = { ...form, privacyLabel: select('Priv
             </a>
             <p style="margin:0">{video[`wechatCta_${lang}`]}: <code>{site.wechatId}</code></p>
             <img
-              src={home.trust.wechatQr}
+              src={withBase(home.trust.wechatQr)}
               width="320"
               height="320"
               alt={select('WeChat QR code placeholder', 'Código QR de WeChat de ejemplo')}

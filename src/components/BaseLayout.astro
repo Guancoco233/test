@@ -1,6 +1,7 @@
 ---
 import globalCss from '../styles/global.css?url';
 import { site } from '../data/content';
+import { withBase } from '../i18n/utils';
 import type { Lang } from '../data/types';
 import SEOHead from './SEOHead.astro';
 import Header from './Header.astro';
@@ -52,7 +53,7 @@ const hasBrevo = Boolean(site.brevoClientKey) && !site.brevoClientKey.startsWith
         })(window, document, 'script', 'dataLayer', gtmId);
       </script>
     )}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <style is:inline>
       :root{--n:#1f3a5f;--o:#f59e0b;--s:#334155;--b:#e2e8f0}
       html{-webkit-text-size-adjust:100%}

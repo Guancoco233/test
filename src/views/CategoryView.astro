@@ -7,7 +7,7 @@ import ProductCard from '../components/ProductCard.astro';
 import ProductItemCard from '../components/ProductItemCard.astro';
 import { getBrand, productsByCategory, relatedCategories, site } from '../data/content';
 import type { Category, Lang } from '../data/types';
-import { localizedPath, otherLang } from '../i18n/utils';
+import { localizedPath, otherLang, withBase } from '../i18n/utils';
 
 interface Props { lang: Lang; category: Category }
 const { lang, category } = Astro.props;
@@ -35,7 +35,7 @@ const productSchema = {
   category: name,
   brand: { '@type': 'Brand', name: brandObjects.map((brand) => brand.name).join(', ') },
   url: new URL(pathname, origin).href,
-  image: new URL(`${category.heroImage}-400.webp`, origin).href,
+  image: new URL(withBase(`${category.heroImage}-400.webp`), origin).href,
   offers: {
     '@type': 'Offer',
     priceCurrency: 'USD',
@@ -70,7 +70,7 @@ const brandList = {
         <p class="lead">{intro}</p>
         <div class="brand-logo-row" aria-label={pick('Available brands', 'Marcas disponibles')}>
           {brandObjects.slice(0, 8).map((brand) => (
-            <img src={brand.logo} width="180" height="74" alt={`${brand.name} logo`} loading="lazy" decoding="async" />
+            <img src={withBase(brand.logo)} width="180" height="74" alt={`${brand.name} logo`} loading="lazy" decoding="async" />
           ))}
         </div>
         <div class="btn-row" style="margin-top:26px">

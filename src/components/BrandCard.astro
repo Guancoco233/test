@@ -1,6 +1,6 @@
 ---
 import type { Brand, Lang } from '../data/types';
-import { localizedPath } from '../i18n/utils';
+import { localizedPath, withBase } from '../i18n/utils';
 import Icon from './Icon.astro';
 
 interface Props { brand: Brand; lang: Lang }
@@ -17,7 +17,7 @@ const target = `${localizedPath(lang, '/brands/')}#${brand.slug}`;
   data-event="brand_click"
   data-event-params={`{"brand":"${brand.slug}"}`}
 >
-  <img src={brand.logo} width="180" height="74" alt={`${brand.name} logo`} loading="lazy" decoding="async" />
+  <img src={withBase(brand.logo)} width="180" height="74" alt={`${brand.name} logo`} loading="lazy" decoding="async" />
   <h3>{brand.name}</h3>
   <p>{description}</p>
   <span class="btn btn--outline btn--sm" aria-hidden="true">
