@@ -12,33 +12,49 @@ const summary = lang === 'es' ? product.summary_es : product.summary_en;
 const shortSummary = summary.length > 120 ? summary.slice(0, 117).trimEnd() + '…' : summary;
 const href = localizedPath(lang, `/products/${product.category}/${product.slug}/`);
 const alt = lang === 'es' ? product.imageAlt_es : product.imageAlt_en;
+const brandName = getBrandName(product.brand);
 ---
 
-<a
-  class="product-card"
-  href={href}
-  aria-label={`${getBrandName(product.brand)} ${product.model} — ${name}`}
-  data-event="product_click"
-  data-event-params={`{"product":"${product.slug}","category":"${product.category}"}`}
->
-  <Picture
-    src={product.image}
-    alt={alt}
-    width={400}
-    height={300}
-    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-    class="product-card-media"
-  />
-  <div class="product-card-body">
-    <span class="product-brand-line">
-      <strong>{getBrandName(product.brand)}</strong>
-      <code>{product.model}</code>
-    </span>
-    <h3>{name}</h3>
-    <p>{shortSummary}</p>
-    <div class="brand-chips"><span>{getCategoryName(product.category, lang)}</span></div>
-    <span class="btn btn--outline btn--sm" aria-hidden="true">
-      {lang === 'es' ? 'Ver Detalles' : 'View Details'} <Icon name="arrow-right" />
-    </span>
-  </div>
-</a>
+<div class="product-item-wrap" data-product-card data-brand={product.brand} data-search={`${brandName} ${product.model} ${product.name_en} ${product.name_es}`}>
+  <a
+    class="product-card"
+    href={href}
+    aria-label={`${brandName} ${product.model} — ${name}`}
+    data-event="product_click"
+    data-event-params={`{"product":"${product.slug}","category":"${product.category}"}`}
+  >
+    <Picture
+      src={product.image}
+      alt={alt}
+      width={400}
+      height={300}
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      class="product-card-media"
+    />
+    <div class="product-card-body">
+      <span class="product-brand-line">
+        <strong>{brandName}</strong>
+        <code>{product.model}</code>
+      </span>
+      <h3>{name}</h3>
+      <p>{shortSummary}</p>
+      <div class="brand-chips"><span>{getCategoryName(product.category, lang)}</span></div>
+      <span class="btn btn--outline btn--sm" aria-hidden="true">
+        {lang === 'es' ? 'Ver Detalles' : 'View Details'} <Icon name="arrow-right" />
+      </span>
+    </div>
+  </a>
+  <button
+    class="quote-add"
+    type="button"
+    data-quote-add
+    data-slug={product.slug}
+    data-brand={brandName}
+    data-model={product.model}
+    data-name={name}
+    data-href={href}
+    data-event="quote_list_add"
+    data-event-params={`{"product":"${product.slug}"}`}
+    aria-label={lang === 'es' ? `Añadir ${brandName} ${product.model} a la lista de cotización` : `Add ${brandName} ${product.model} to quote list`}
+  >+</button>
+</div>

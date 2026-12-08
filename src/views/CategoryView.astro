@@ -134,9 +134,28 @@ const brandList = {
           <h2 id="items-title">{pick('Products in this category', 'Productos de esta categoría')}</h2>
           <p>{pick('Select a model for specifications, lead time and a fast quote.', 'Seleccione un modelo para ver especificaciones, plazos y una cotización rápida.')}</p>
         </div>
-        <div class="grid grid--categories">
+        <div class="filter-bar">
+          <div>
+            <label for="product-search">{pick('Search by model or keyword', 'Buscar por modelo o palabra clave')}</label>
+            <input id="product-search" type="search" placeholder={pick('e.g. ACS550 or S7-200', 'p. ej. ACS550 o S7-200')} />
+          </div>
+          <div>
+            <label for="brand-filter">{pick('Filter by brand', 'Filtrar por marca')}</label>
+            <select id="brand-filter">
+              <option value="">{pick('All brands', 'Todas las marcas')}</option>
+              {brandObjects.map((brand) => <option value={brand.slug}>{brand.name}</option>)}
+            </select>
+          </div>
+        </div>
+        <p id="filter-count" class="quote-empty" style="margin:-8px 0 18px"></p>
+        <div class="grid grid--categories" id="category-products">
           {categoryProducts.map((item) => <ProductItemCard product={item} lang={lang} />)}
         </div>
+        <p style="text-align:center;margin-top:22px">
+          <a class="btn btn--primary" href={`${localizedPath(lang, '/contact/')}?interest=${category.slug}`} data-event="quote_click" data-event-params={`{"placement":"category_items","category":"${category.slug}"}`}>
+            {pick('Quote this category', 'Cotizar esta categoría')} <Icon name="arrow-right" />
+          </a>
+        </p>
       </section>
     )}
 
@@ -154,5 +173,36 @@ const brandList = {
         </a>
       </p>
     </section>
+
+    <script is:inline define:vars={{ categorySlug: category.slug }}>
+      (function () {
+        var search = document.getElementById('product-search');
+        var brand = document.getElementById('brand-filter');
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#category-products [data-product-card]'));
+        function apply() {
+          var term = (search && search.value ? search.value : '').trim().toLowerCase();
+          var selectedBrand = brand && brand.value ? brand.value : '';
+          var visible = 0;
+          cards.forEach(function (card) {
+            var haystack = (card.getAttribute('data-search') || '').toLowerCase();
+            var brandMatch = !selectedBrand || card.getAttribute('data-brand') === selectedBrand;
+            var termMatch = !term || haystack.indexOf(term) > -1;
+            card.hidden = !(brandMatch && termMatch);
+            if (!card.hidden) visible += 1;
+          });
+          var countEl = document.getElementById('filter-count');
+          if (countEl) {
+            var label = document.documentElement.lang === 'es' ? ' productos visibles' : ' products shown';
+            countEl.textContent = visible + label;
+          }
+          if (typeof window.pushEvent === 'function') {
+            window.pushEvent('catalog_filter', { category: categorySlug, term: term, brand: selectedBrand, visible: visible });
+          }
+        }
+        if (search) search.addEventListener('input', apply);
+        if (brand) brand.addEventListener('change', apply);
+        apply();
+      })();
+    </script>
   </div>
 </BaseLayout>

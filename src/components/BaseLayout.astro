@@ -32,6 +32,9 @@ const {
 
 const hasGtm = Boolean(site.gtmId) && !site.gtmId.startsWith('GTM-XXXX');
 const hasBrevo = Boolean(site.brevoClientKey) && !site.brevoClientKey.startsWith('BREVO');
+const q = lang === 'es'
+  ? { title: 'Lista de cotización', open: 'Cotizar', empty: 'Aún no hay productos en la lista.', qty: 'Cant.', remove: 'Quitar', email: 'Enviar por email', whatsapp: 'Enviar por WhatsApp', csv: 'Exportar CSV', clear: 'Vaciar' }
+  : { title: 'Quote list', open: 'Quote list', empty: 'No products in the list yet.', qty: 'Qty', remove: 'Remove', email: 'Send by email', whatsapp: 'Send on WhatsApp', csv: 'Export CSV', clear: 'Clear' };
 ---
 
 <!doctype html>
@@ -132,6 +135,161 @@ const hasBrevo = Boolean(site.brevoClientKey) && !site.brevoClientKey.startsWith
     </main>
     <Footer lang={lang} />
     <FloatingContact lang={lang} />
+
+    <button class="quote-fab" id="quote-fab" type="button" data-event="quote_list_open">
+      {q.open} (<span id="quote-count">0</span>)
+    </button>
+    <aside class="quote-panel" id="quote-panel" hidden aria-label={q.title}>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h3>{q.title}</h3>
+        <button type="button" id="quote-close" aria-label={lang === 'es' ? 'Cerrar' : 'Close'} style="border:0;background:transparent;font-size:1.2rem;cursor:pointer">×</button>
+      </div>
+      <div id="quote-items"></div>
+      <div class="quote-actions">
+        <button class="btn btn--outline btn--sm" type="button" id="quote-email" data-email={site.email} data-event="quote_list_email">{q.email}</button>
+        <button class="btn btn--whatsapp btn--sm" type="button" id="quote-whatsapp" data-whatsapp={site.whatsapp} data-event="quote_list_whatsapp">{q.whatsapp}</button>
+        <button class="btn btn--outline btn--sm" type="button" id="quote-csv" data-event="quote_list_csv">{q.csv}</button>
+        <button class="btn btn--outline btn--sm" type="button" id="quote-clear" data-event="quote_list_clear">{q.clear}</button>
+      </div>
+    </aside>
+
+    <script is:inline define:vars={{ quoteLabels: q }}>
+      (function () {
+        var KEY = 'hangnwen_quote_list_v1';
+        var panel = document.getElementById('quote-panel');
+        var countEl = document.getElementById('quote-count');
+        var itemsEl = document.getElementById('quote-items');
+
+        function load() {
+          try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+        }
+        function save(items) {
+          localStorage.setItem(KEY, JSON.stringify(items));
+          render();
+        }
+        function render() {
+          var items = load();
+          var count = items.reduce(function (sum, item) { return sum + (Number(item.qty) || 1); }, 0);
+          if (countEl) countEl.textContent = String(count);
+          if (!itemsEl) return;
+          itemsEl.textContent = '';
+          if (!items.length) {
+            var empty = document.createElement('p');
+            empty.className = 'quote-empty';
+            empty.textContent = quoteLabels.empty;
+            itemsEl.appendChild(empty);
+            return;
+          }
+          items.forEach(function (item, index) {
+            var row = document.createElement('div');
+            row.className = 'quote-item';
+            var info = document.createElement('div');
+            var title = document.createElement('strong');
+            title.textContent = (item.brand || '') + ' ' + (item.model || '');
+            var meta = document.createElement('small');
+            meta.textContent = item.name || '';
+            info.appendChild(title);
+            info.appendChild(meta);
+            var controls = document.createElement('div');
+            controls.style.display = 'flex';
+            controls.style.gap = '6px';
+            controls.style.alignItems = 'center';
+            var qty = document.createElement('input');
+            qty.type = 'number';
+            qty.min = '1';
+            qty.value = String(item.qty || 1);
+            qty.setAttribute('aria-label', quoteLabels.qty);
+            qty.addEventListener('change', function () {
+              var all = load();
+              all[index].qty = Math.max(1, Number(qty.value) || 1);
+              save(all);
+            });
+            var remove = document.createElement('button');
+            remove.type = 'button';
+            remove.textContent = '×';
+            remove.setAttribute('aria-label', quoteLabels.remove);
+            remove.style.cssText = 'border:0;background:transparent;cursor:pointer;color:var(--slate-500)';
+            remove.addEventListener('click', function () {
+              var all = load();
+              all.splice(index, 1);
+              save(all);
+            });
+            controls.appendChild(qty);
+            controls.appendChild(remove);
+            row.appendChild(info);
+            row.appendChild(controls);
+            itemsEl.appendChild(row);
+          });
+        }
+        function summary() {
+          return load().map(function (item) {
+            return (item.brand || '') + ' ' + (item.model || '') + ' x ' + (item.qty || 1);
+          }).join('\n');
+        }
+
+        document.addEventListener('click', function (event) {
+          var trigger = event.target.closest && event.target.closest('[data-quote-add]');
+          if (!trigger) return;
+          event.preventDefault();
+          var items = load();
+          var slug = trigger.getAttribute('data-slug') || '';
+          var existing = items.find(function (item) { return item.slug === slug; });
+          if (existing) {
+            existing.qty = (Number(existing.qty) || 1) + 1;
+          } else {
+            items.push({
+              slug: slug,
+              brand: trigger.getAttribute('data-brand') || '',
+              model: trigger.getAttribute('data-model') || '',
+              name: trigger.getAttribute('data-name') || '',
+              href: trigger.getAttribute('data-href') || '',
+              qty: 1
+            });
+          }
+          save(items);
+          trigger.textContent = '✓';
+          setTimeout(function () { trigger.textContent = '+'; }, 1200);
+        });
+
+        var fab = document.getElementById('quote-fab');
+        if (fab) fab.addEventListener('click', function () { if (panel) panel.hidden = !panel.hidden; });
+        var close = document.getElementById('quote-close');
+        if (close) close.addEventListener('click', function () { if (panel) panel.hidden = true; });
+
+        var csvBtn = document.getElementById('quote-csv');
+        if (csvBtn) csvBtn.addEventListener('click', function () {
+          var rows = [['Brand', 'Model', 'Product', 'Quantity', 'URL']].concat(load().map(function (i) {
+            return [i.brand, i.model, i.name, i.qty || 1, i.href];
+          }));
+          var csv = rows.map(function (r) {
+            return r.map(function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }).join(',');
+          }).join('\n');
+          var url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'quote-list.csv';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        var emailBtn = document.getElementById('quote-email');
+        if (emailBtn) emailBtn.addEventListener('click', function () {
+          window.location.href = 'mailto:' + emailBtn.getAttribute('data-email') + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(summary());
+        });
+
+        var waBtn = document.getElementById('quote-whatsapp');
+        if (waBtn) waBtn.addEventListener('click', function () {
+          var base = waBtn.getAttribute('data-whatsapp') || '';
+          var sep = base.indexOf('?') > -1 ? '&' : '?';
+          window.open(base + sep + 'text=' + encodeURIComponent('Quote request\n' + summary()), '_blank', 'noopener,noreferrer');
+        });
+
+        var clearBtn = document.getElementById('quote-clear');
+        if (clearBtn) clearBtn.addEventListener('click', function () { save([]); });
+
+        render();
+      })();
+    </script>
 
     <script is:inline>
       (function () {

@@ -2,6 +2,7 @@
 import { site, categories } from '../data/content';
 import type { Lang } from '../data/types';
 import { localizedPath } from '../i18n/utils';
+import Icon from './Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -13,6 +14,7 @@ interface Props {
 }
 const { lang, form, selectedInterest = '', selectedProduct = '' } = Astro.props;
 const pick = (key: string) => form[`${key}_${lang}`] ?? form[key] ?? '';
+const label = (key: string, en: string, es: string) => form[`${key}_${lang}`] ?? (lang === 'es' ? es : en);
 const isDemo = !site.formEndpoint || site.formEndpoint.startsWith('YOUR_');
 const privacyHref = localizedPath(lang, '/privacy/');
 ---
@@ -25,6 +27,9 @@ const privacyHref = localizedPath(lang, '/privacy/');
   method="post"
 >
   <input type="hidden" name="product" id="inquiry-product" value={selectedProduct} />
+  <input type="hidden" name="productLabel" id="inquiry-product-label" value="" />
+  <input type="hidden" name="productModel" id="inquiry-product-model" value="" />
+  <input type="hidden" name="productBrand" id="inquiry-product-brand" value="" />
   <div class="field">
     <label for="name">{pick('name')} <span aria-hidden="true">*</span></label>
     <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
@@ -47,6 +52,45 @@ const privacyHref = localizedPath(lang, '/privacy/');
     <label for="country">{pick('country')}</label>
     <input id="country" name="country" type="text" autocomplete="country-name" />
     <span class="field-error" data-error-for="country"></span>
+  </div>
+
+  <div class="field">
+    <label for="inquiry-brand">{label('inquiryBrand', 'Brand', 'Marca')}</label>
+    <input id="inquiry-brand" name="brand" type="text" placeholder={label('inquiryBrandPlaceholder', 'e.g. Siemens', 'p. ej. Siemens')} />
+  </div>
+
+  <div class="field">
+    <label for="inquiry-model">{label('inquiryModel', 'Part number / model', 'Referencia / modelo')}</label>
+    <input id="inquiry-model" name="model" type="text" placeholder={label('inquiryModelPlaceholder', 'e.g. 6ES7 288-1ST20-0AA1', 'p. ej. 6ES7 288-1ST20-0AA1')} />
+  </div>
+
+  <div class="field">
+    <label for="inquiry-qty">{label('inquiryQty', 'Quantity', 'Cantidad')}</label>
+    <input id="inquiry-qty" name="quantity" type="number" min="1" placeholder="1" />
+  </div>
+
+  <div class="field">
+    <label for="inquiry-condition">{label('inquiryCondition', 'Product condition', 'Estado del producto')}</label>
+    <select id="inquiry-condition" name="condition">
+      <option value="new">{label('conditionNew', 'New / Genuine', 'Nuevo / Original')}</option>
+      <option value="used">{label('conditionUsed', 'Used / Surplus', 'Usado / Excedente')}</option>
+      <option value="obsolete">{label('conditionObsolete', 'Obsolete / Hard to find', 'Obsoleto / Difícil de encontrar')}</option>
+      <option value="not-sure">{label('conditionUnsure', 'Not sure', 'No seguro')}</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="inquiry-urgency">{label('inquiryUrgency', 'Urgency', 'Urgencia')}</label>
+    <select id="inquiry-urgency" name="urgency">
+      <option value="normal">{label('urgencyNormal', 'Standard', 'Estándar')}</option>
+      <option value="urgent">{label('urgent', 'Urgent — line down', 'Urgente — línea detenida')}</option>
+      <option value="project">{label('project', 'Project / planned', 'Proyecto / planificado')}</option>
+    </select>
+  </div>
+
+  <div class="field field--full">
+    <label for="inquiry-file">{label('inquiryFile', 'Attach BOM or part photo (optional)', 'Adjuntar BOM o foto (opcional)')}</label>
+    <input id="inquiry-file" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv" />
   </div>
 
   <div class="field field--full">
@@ -77,6 +121,16 @@ const privacyHref = localizedPath(lang, '/privacy/');
 
   <div class="field field--submit">
     <button class="btn btn--primary" type="submit">{pick('submit')}</button>
+    <button
+      class="btn btn--whatsapp"
+      type="button"
+      id="inquiry-whatsapp"
+      data-whatsapp={site.whatsapp}
+      data-event="whatsapp_click"
+      data-event-params='{"placement":"form"}'
+    >
+      <Icon name="whatsapp" /> {label('continueWhatsapp', 'Continue on WhatsApp', 'Continuar por WhatsApp')}
+    </button>
     <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
     {isDemo && (
       <p style="font-size:.78rem;color:var(--slate-500);margin:10px 0 0">
@@ -97,6 +151,40 @@ const privacyHref = localizedPath(lang, '/privacy/');
     var interestSelect = document.getElementById('interest');
     if (product && productInput) productInput.value = product;
     if (interest && interestSelect) interestSelect.value = interest;
+
+    ['label', 'model', 'brand'].forEach(function (key) {
+      var input = document.getElementById('inquiry-product-' + key);
+      var value = params.get('product' + key.charAt(0).toUpperCase() + key.slice(1));
+      if (input && value) input.value = value;
+    });
+
+    var modelInput = document.getElementById('inquiry-model');
+    var brandInput = document.getElementById('inquiry-brand');
+    if (modelInput && !modelInput.value && params.get('model')) modelInput.value = params.get('model');
+    if (brandInput && !brandInput.value && params.get('brand')) brandInput.value = params.get('brand');
+
+    var whatsappBtn = document.getElementById('inquiry-whatsapp');
+    if (whatsappBtn) whatsappBtn.addEventListener('click', function () {
+      var form = document.getElementById('inquiry-form');
+      if (!form) return;
+      var data = new FormData(form);
+      var lines = [
+        'New inquiry from website',
+        'Name: ' + (data.get('name') || ''),
+        'Company: ' + (data.get('company') || ''),
+        'Email: ' + (data.get('email') || ''),
+        'Country: ' + (data.get('country') || ''),
+        'Brand: ' + (data.get('brand') || ''),
+        'Part number: ' + (data.get('model') || data.get('productLabel') || ''),
+        'Quantity: ' + (data.get('quantity') || ''),
+        'Condition: ' + (data.get('condition') || ''),
+        'Urgency: ' + (data.get('urgency') || ''),
+        'Message: ' + (data.get('message') || '')
+      ];
+      var base = whatsappBtn.getAttribute('data-whatsapp') || '';
+      var sep = base.indexOf('?') > -1 ? '&' : '?';
+      window.open(base + sep + 'text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    });
   })();
 </script>
 
@@ -143,6 +231,11 @@ const privacyHref = localizedPath(lang, '/privacy/');
           lang,
           interest: String(data.get('interest') || ''),
           product: String(data.get('product') || ''),
+          model: String(data.get('model') || ''),
+          brand: String(data.get('brand') || ''),
+          quantity: String(data.get('quantity') || ''),
+          condition: String(data.get('condition') || ''),
+          urgency: String(data.get('urgency') || ''),
         });
       }
 

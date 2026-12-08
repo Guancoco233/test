@@ -71,6 +71,20 @@ const pathname = localizedPath(lang, '/');
     </div>
   </section>
 
+  <section class="trust-strip" aria-label={pick('Buying certainty', 'Compra con confianza')}>
+    <div class="container trust-strip__inner">
+      {[0, 1, 3, 4].map((index) => {
+        const feature = c.whySection.features[index];
+        return (
+          <div class="trust-item">
+            <Icon name={feature.icon} />
+            <span>{pick(feature.title_en, feature.title_es)}</span>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
   <section class="section section--tint" aria-labelledby="brands-title">
     <div class="container">
       <div class="section-head">
@@ -143,6 +157,33 @@ const pathname = localizedPath(lang, '/');
             </details>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="guides-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{pick('SOURCE GUIDES', 'GUÍAS DE COMPRA')}</span>
+        <h2 id="guides-title">{pick('Find the right part faster', 'Encuentre la pieza correcta más rápido')}</h2>
+        <p>{pick('Start from a category, a brand, or send us the part number directly.', 'Empiece por una categoría, una marca o envíenos el número de pieza directamente.')}</p>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-card" href={localizedPath(lang, '/products/')} data-event="guide_click" data-event-params='{"placement":"home","guide":"catalog"}'>
+          <Icon name="box" />
+          <h3>{pick('Browse by category', 'Explorar por categoría')}</h3>
+          <p>{pick('PLCs, drives, sensors, breakers and more.', 'PLC, variadores, sensores, interruptores y más.')}</p>
+        </a>
+        <a class="guide-card" href={localizedPath(lang, '/brands/')} data-event="guide_click" data-event-params='{"placement":"home","guide":"brands"}'>
+          <Icon name="award" />
+          <h3>{pick('Check supported brands', 'Consultar marcas disponibles')}</h3>
+          <p>{pick('Siemens, ABB, Schneider, Omron and others.', 'Siemens, ABB, Schneider, Omron y otras.')}</p>
+        </a>
+        <a class="guide-card" href={localizedPath(lang, '/contact/')} data-event="guide_click" data-event-params='{"placement":"home","guide":"rfq"}'>
+          <Icon name="headset" />
+          <h3>{pick('Send a part number', 'Enviar un número de pieza')}</h3>
+          <p>{pick('Get a written quote with stock and lead time.', 'Reciba una cotización con stock y plazo de entrega.')}</p>
+        </a>
       </div>
     </div>
   </section>

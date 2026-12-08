@@ -26,7 +26,7 @@ const suffix = lang === 'es' ? ' | Repuesto Industrial | Hangnwen' : ' | Industr
 const shortBase = productBase.length > 60 - suffix.length ? productBase.slice(0, 59 - suffix.length).trimEnd() + '…' : productBase;
 const title = shortBase + suffix;
 const description = summary.length > 155 ? summary.slice(0, 152).trimEnd() + '…' : summary;
-const quoteHref = `${localizedPath(lang, '/contact/')}?interest=${product.category}&product=${product.slug}`;
+const quoteHref = `${localizedPath(lang, '/contact/')}?interest=${product.category}&product=${product.slug}&productLabel=${encodeURIComponent(name)}&productModel=${encodeURIComponent(product.model)}&productBrand=${encodeURIComponent(brandName)}`;
 
 const productSchema = {
   '@type': 'Product',
@@ -91,6 +91,20 @@ const productSchema = {
           >
             <Icon name="whatsapp" /> {pick('Inquire on WhatsApp', 'Consultar por WhatsApp')}
           </a>
+          <button
+            class="btn btn--outline"
+            type="button"
+            data-quote-add
+            data-slug={product.slug}
+            data-brand={brandName}
+            data-model={product.model}
+            data-name={name}
+            data-href={Astro.url.pathname}
+            data-event="quote_list_add"
+            data-event-params={`{"product":"${product.slug}"}`}
+          >
+            + {pick('Add to quote list', 'Añadir a lista de cotización')}
+          </button>
         </div>
         <p style="margin-top:22px">
           <a class="btn btn--outline btn--sm" href={localizedPath(lang, `/products/${product.category}/`)} data-event="back_to_category_click" data-event-params={`{"category":"${product.category}"}`}>
@@ -118,8 +132,11 @@ const productSchema = {
         </div>
         <div class="form-card">
           <h3>{pick('Ordering information', 'Información de pedido')}</h3>
+          <p><strong>{pick('Condition', 'Estado')}:</strong> {pick('New / Genuine', 'Nuevo / Original')}</p>
           <p><strong>{pick('MOQ', 'Pedido mínimo')}:</strong> {product.moq}</p>
           <p><strong>{pick('Lead time', 'Plazo de entrega')}:</strong> {lang === 'es' ? product.leadTime_es : product.leadTime_en}</p>
+          <p><strong>{pick('Warranty', 'Garantía')}:</strong> {pick('12 months', '12 meses')}</p>
+          <p><strong>{pick('Datasheet', 'Ficha técnica')}:</strong> <a href={quoteHref} data-event="datasheet_request" data-event-params={`{"product":"${product.slug}"}`}>{pick('Request PDF', 'Solicitar PDF')}</a></p>
           <p>{pick('Prices depend on quantity and destination. Send your quantity to receive a written quotation.', 'Los precios dependen de la cantidad y el destino. Envíe su cantidad para recibir una cotización por escrito.')}</p>
           <a class="btn btn--primary" href={quoteHref} data-event="quote_click" data-event-params={`{"placement":"product_side","product":"${product.slug}"}`}>
             {pick('Get Price & Availability', 'Consultar Precio y Disponibilidad')} <Icon name="arrow-right" />
@@ -132,7 +149,7 @@ const productSchema = {
       <section class="section" aria-labelledby="related-products-title">
         <div class="section-head">
           <span class="eyebrow">{pick('MORE FROM OUR RANGE', 'MÁS DE NUESTRO CATÁLOGO')}</span>
-          <h2 id="related-products-title">{pick('Related Products', 'Productos Relacionados')}</h2>
+          <h2 id="related-products-title">{pick('Related & alternative models', 'Modelos relacionados y alternativos')}</h2>
         </div>
         <div class="grid grid--categories">
           {related.map((item) => <ProductItemCard product={item} lang={lang} />)}
